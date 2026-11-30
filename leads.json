@@ -1,8 +1,1411 @@
 {
- "updated": "2026-11-29T05:11:24+00:00",
+ "updated": "2026-11-30T05:11:14+00:00",
  "source": "TED (ted.europa.eu)",
- "count": 1403,
+ "count": 1433,
  "leads": [
+  {
+   "id": "831798-2026",
+   "title": "Ramavtal Naturvård",
+   "buyer": "Vallentuna Kommun",
+   "city": "Vallentuna",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-07",
+   "type": "cn-standard",
+   "cpv": [
+    "77313000"
+   ],
+   "categories": [
+    "Park, skog & grönyta"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831798-2026",
+   "score": 10
+  },
+  {
+   "id": "831781-2026",
+   "title": "Elinstallationer i produktionsanläggningar",
+   "buyer": "Halmstads Energi och Miljö AB",
+   "city": "Halmstad",
+   "region": "Halland",
+   "regions": [
+    "Halland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-19",
+   "type": "cn-standard",
+   "cpv": [
+    "65320000"
+   ],
+   "categories": [
+    "Energi- & vattentjänster"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831781-2026",
+   "score": 10
+  },
+  {
+   "id": "831669-2026",
+   "title": "Ramavtal Byggprojekt",
+   "buyer": "AB Bostaden i Umeå",
+   "city": "Umeå",
+   "region": "Västerbotten",
+   "regions": [
+    "Västerbotten"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-29",
+   "type": "cn-standard",
+   "cpv": [
+    "45400000"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831669-2026",
+   "score": 10
+  },
+  {
+   "id": "831611-2026",
+   "title": "Underhållsbeläggning halvvarmt Dalarnas län (W10), 2027-2028",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Dalarna",
+   "regions": [
+    "Dalarna"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-25",
+   "type": "cn-standard",
+   "cpv": [
+    "45233222"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": 144000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831611-2026",
+   "score": 0
+  },
+  {
+   "id": "831530-2026",
+   "title": "Motoroljor till bussar",
+   "buyer": "Gamla Uppsala Buss AB",
+   "city": "Uppsala",
+   "region": "",
+   "regions": [],
+   "published": "2026-11-30",
+   "deadline": "2027-01-07",
+   "type": "cn-standard",
+   "cpv": [
+    "09211100"
+   ],
+   "categories": [
+    "Bränsle & energi"
+   ],
+   "value_sek": 11000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831530-2026",
+   "score": 0
+  },
+  {
+   "id": "831429-2026",
+   "title": "Konsumentförpackade livsmedel",
+   "buyer": "Järfälla Kommun",
+   "city": "Järfälla",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-08",
+   "type": "cn-standard",
+   "cpv": [
+    "15000000",
+    "15100000",
+    "15300000",
+    "15500000",
+    "15800000",
+    "15811000",
+    "15890000"
+   ],
+   "categories": [
+    "Livsmedel"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831429-2026",
+   "score": 10
+  },
+  {
+   "id": "831415-2026",
+   "title": "Framework Agreement woven uniforms and accessories with flame retardent and/or IR requirements",
+   "buyer": "FMV",
+   "city": "Stockholm",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm"
+   ],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-standard",
+   "cpv": [
+    "18100000",
+    "18440000"
+   ],
+   "categories": [
+    "Kläder & skor"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831415-2026",
+   "score": 0
+  },
+  {
+   "id": "831390-2026",
+   "title": "Däck &amp; däckservice",
+   "buyer": "Sundsvalls kommun",
+   "city": "Sundsvall",
+   "region": "Västernorrland",
+   "regions": [
+    "Västernorrland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-13",
+   "type": "cn-standard",
+   "cpv": [
+    "34350000",
+    "34351000",
+    "34352000"
+   ],
+   "categories": [
+    "Fordon & transportmedel"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831390-2026",
+   "score": 10
+  },
+  {
+   "id": "831364-2026",
+   "title": "Managed Security Services Provider (MSSP)",
+   "buyer": "AB Svenska Spel",
+   "city": "VISBY",
+   "region": "",
+   "regions": [],
+   "published": "2026-11-30",
+   "deadline": "2027-01-07",
+   "type": "cn-standard",
+   "cpv": [
+    "72000000",
+    "72220000",
+    "72250000",
+    "72800000"
+   ],
+   "categories": [
+    "IT-tjänster"
+   ],
+   "value_sek": 24000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831364-2026",
+   "score": 20
+  },
+  {
+   "id": "831192-2026",
+   "title": "Generatorer till arytmilab",
+   "buyer": "Region Skåne, Koncernstab inköp och ekonomistyrning",
+   "city": "KRISTIANSTAD",
+   "region": "Skåne",
+   "regions": [
+    "Skåne"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-11",
+   "type": "cn-standard",
+   "cpv": [
+    "33100000"
+   ],
+   "categories": [
+    "Medicinteknik & läkemedel"
+   ],
+   "value_sek": 3150000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831192-2026",
+   "score": 20
+  },
+  {
+   "id": "831150-2026",
+   "title": "Drivmedel, bränsle",
+   "buyer": "Nässjö Affärsverk AB",
+   "city": "Nässjö",
+   "region": "Jönköping",
+   "regions": [
+    "Jönköping"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-08",
+   "type": "cn-standard",
+   "cpv": [
+    "09000000",
+    "09100000",
+    "09134200",
+    "24611100",
+    "30163100"
+   ],
+   "categories": [
+    "Bränsle & energi",
+    "Datorer & kontorsutrustning",
+    "Kemikalier"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831150-2026",
+   "score": 0
+  },
+  {
+   "id": "831056-2026",
+   "title": "Bärighet, Forsbyn-Lappträsk, upprättande av förfrågningsunderlag och bygghandling",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Norrbotten",
+   "regions": [
+    "Norrbotten"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-18",
+   "type": "cn-standard",
+   "cpv": [
+    "71310000",
+    "71311000"
+   ],
+   "categories": [
+    "Arkitekt- & teknikkonsult"
+   ],
+   "value_sek": 12500000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/831056-2026",
+   "score": 0
+  },
+  {
+   "id": "830962-2026",
+   "title": "Ramavtal - Kirurgiskt förbrukningsmaterial och nätimplantat",
+   "buyer": "Region Gävleborg",
+   "city": "GÄVLE",
+   "region": "",
+   "regions": [],
+   "published": "2026-11-30",
+   "deadline": "2026-12-14",
+   "type": "cn-standard",
+   "cpv": [
+    "33140000"
+   ],
+   "categories": [
+    "Medicinteknik & läkemedel"
+   ],
+   "value_sek": 30000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830962-2026",
+   "score": 10
+  },
+  {
+   "id": "830937-2026",
+   "title": "Drift och avhjälpande underhåll av yttremiljö",
+   "buyer": "Region Halland",
+   "city": "Halmstad",
+   "region": "Halland",
+   "regions": [
+    "Halland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-02-02",
+   "type": "cn-standard",
+   "cpv": [
+    "45233141",
+    "77300000",
+    "77310000",
+    "77313000",
+    "77314000",
+    "90620000",
+    "90630000"
+   ],
+   "categories": [
+    "Avfall, städ & miljö",
+    "Bygg & anläggning",
+    "Park, skog & grönyta"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830937-2026",
+   "score": 10
+  },
+  {
+   "id": "830893-2026",
+   "title": "Insamling av glas från återvinningsstationer",
+   "buyer": "Orust kommun",
+   "city": "HENÅN",
+   "region": "Västra Götaland",
+   "regions": [
+    "Västra Götaland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-05",
+   "type": "cn-standard",
+   "cpv": [
+    "90511300",
+    "90512000"
+   ],
+   "categories": [
+    "Avfall, städ & miljö"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830893-2026",
+   "score": 10
+  },
+  {
+   "id": "830882-2026",
+   "title": "Underhållsbeläggning varmmassa Värmlands län (S47, S48), 2027- 2028/2029",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Värmland",
+   "regions": [
+    "Värmland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-25",
+   "type": "cn-standard",
+   "cpv": [
+    "45233222"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830882-2026",
+   "score": 0
+  },
+  {
+   "id": "830788-2026",
+   "title": "Kommunikationsbyråtjänster",
+   "buyer": "TREDJE AP-FONDEN",
+   "city": "Stockholm",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-29",
+   "type": "cn-standard",
+   "cpv": [
+    "79416000",
+    "79416200"
+   ],
+   "categories": [
+    "Företagstjänster"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830788-2026",
+   "score": 18
+  },
+  {
+   "id": "830696-2026",
+   "title": "Sensorer och mätlösningar för VA-övervakning",
+   "buyer": "Sinfra",
+   "city": "Stockholm",
+   "region": "",
+   "regions": [],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-standard",
+   "cpv": [
+    "38410000",
+    "38420000",
+    "38421000",
+    "38430000",
+    "48000000"
+   ],
+   "categories": [
+    "Labb & mätinstrument",
+    "Programvara & system"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830696-2026",
+   "score": 20
+  },
+  {
+   "id": "830685-2026",
+   "title": "DIS Bemanning av sjuksköterskor",
+   "buyer": "Sölvesborgs kommun",
+   "city": "Sölvesborg",
+   "region": "Blekinge",
+   "regions": [
+    "Blekinge"
+   ],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-standard",
+   "cpv": [
+    "79624000",
+    "85141200"
+   ],
+   "categories": [
+    "Företagstjänster",
+    "Vård & omsorg"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830685-2026",
+   "score": 18
+  },
+  {
+   "id": "830671-2026",
+   "title": "Väskor (ryggsäckar, laptop- och midjeväskor)",
+   "buyer": "Upphandlingscenter Falun Borlänge-regionen",
+   "city": "Ludvika",
+   "region": "Dalarna",
+   "regions": [
+    "Dalarna"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-19",
+   "type": "cn-standard",
+   "cpv": [
+    "18000000",
+    "18931100",
+    "18939000",
+    "30237270"
+   ],
+   "categories": [
+    "Datorer & kontorsutrustning",
+    "Kläder & skor"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830671-2026",
+   "score": 10
+  },
+  {
+   "id": "830663-2026",
+   "title": "Tankbeläggning Uppsala län C2 2027-2029",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Uppsala",
+   "regions": [
+    "Uppsala"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-02-01",
+   "type": "cn-standard",
+   "cpv": [
+    "45233222"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": 88600000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830663-2026",
+   "score": 0
+  },
+  {
+   "id": "830659-2026",
+   "title": "Underhållsbeläggning varmmassa Örebro län (T2) 2027-2028",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Örebro",
+   "regions": [
+    "Örebro"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-25",
+   "type": "cn-standard",
+   "cpv": [
+    "45233222"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": 90000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830659-2026",
+   "score": 0
+  },
+  {
+   "id": "830559-2026",
+   "title": "Entreprenör för drift av simhall samt bowlingverksamhet, Örkelljunga",
+   "buyer": "ÖRKELLJUNGA KOMMUN",
+   "city": "Örkelljunga",
+   "region": "Skåne",
+   "regions": [
+    "Skåne"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-05",
+   "type": "cn-standard",
+   "cpv": [
+    "92000000",
+    "92610000"
+   ],
+   "categories": [
+    "Kultur & fritid"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830559-2026",
+   "score": 10
+  },
+  {
+   "id": "830550-2026",
+   "title": "MOTTAGNING OCH AVSÄTTNING AV BRÄNNBART AVFALL",
+   "buyer": "Västblekinge Miljö Aktiebolag",
+   "city": "MÖRRUM",
+   "region": "",
+   "regions": [],
+   "published": "2026-11-30",
+   "deadline": "2027-01-04",
+   "type": "cn-standard",
+   "cpv": [
+    "90513300"
+   ],
+   "categories": [
+    "Avfall, städ & miljö"
+   ],
+   "value_sek": 8500000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830550-2026",
+   "score": 0
+  },
+  {
+   "id": "830535-2026",
+   "title": "Arboristtjänster",
+   "buyer": "Eskilstuna kommun",
+   "city": "ESKILSTUNA",
+   "region": "",
+   "regions": [],
+   "published": "2026-11-30",
+   "deadline": "2026-12-07",
+   "type": "cn-standard",
+   "cpv": [
+    "77211500"
+   ],
+   "categories": [
+    "Park, skog & grönyta"
+   ],
+   "value_sek": 7500000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830535-2026",
+   "score": 10
+  },
+  {
+   "id": "830483-2026",
+   "title": "Ramavtal för sediment- och vattenprovtagning",
+   "buyer": "VA SYD",
+   "city": "Malmö",
+   "region": "Skåne",
+   "regions": [
+    "Skåne"
+   ],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-standard",
+   "cpv": [
+    "90711500",
+    "90733000",
+    "90733700"
+   ],
+   "categories": [
+    "Avfall, städ & miljö"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830483-2026",
+   "score": 0
+  },
+  {
+   "id": "830437-2026",
+   "title": "Värmebeläggning i Västmanlands län U31 2027-2028",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Västmanland",
+   "regions": [
+    "Västmanland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-02-01",
+   "type": "cn-standard",
+   "cpv": [
+    "45233222"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": 117000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830437-2026",
+   "score": 0
+  },
+  {
+   "id": "830361-2026",
+   "title": "Dynamiskt inköpssystem avseende byggadministrativa tjänster",
+   "buyer": "Statens fastighetsverk",
+   "city": "Stockholm",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm"
+   ],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-standard",
+   "cpv": [
+    "71312000",
+    "71315200",
+    "71318000",
+    "71320000"
+   ],
+   "categories": [
+    "Arkitekt- & teknikkonsult"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830361-2026",
+   "score": 10
+  },
+  {
+   "id": "830329-2026",
+   "title": "Skeppsteknisk kompetens (2026-253)",
+   "buyer": "Polarforskningssekretariatet",
+   "city": "Luleå",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm",
+    "Norrbotten"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-26",
+   "type": "cn-standard",
+   "cpv": [
+    "50000000",
+    "50240000",
+    "50241000",
+    "71000000",
+    "71300000",
+    "71318000",
+    "71320000",
+    "71330000",
+    "71336000",
+    "71630000"
+   ],
+   "categories": [
+    "Arkitekt- & teknikkonsult",
+    "Service & underhåll"
+   ],
+   "value_sek": 5000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830329-2026",
+   "score": 0
+  },
+  {
+   "id": "830128-2026",
+   "title": "Inredning, dekoration och säsongsartiklar samt hemlika möbler.",
+   "buyer": "Falkenbergs Kommun",
+   "city": "Falkenberg",
+   "region": "Halland",
+   "regions": [
+    "Halland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-11",
+   "type": "cn-standard",
+   "cpv": [
+    "39000000"
+   ],
+   "categories": [
+    "Möbler & inredning"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830128-2026",
+   "score": 10
+  },
+  {
+   "id": "830090-2026",
+   "title": "Injektions-, infusions- och transfusionsmaterial OMTAG",
+   "buyer": "Varuförsörjningen",
+   "city": "UPPSALA",
+   "region": "",
+   "regions": [],
+   "published": "2026-11-30",
+   "deadline": "2027-01-13",
+   "type": "cn-standard",
+   "cpv": [
+    "33140000",
+    "33141310",
+    "33194120",
+    "33194200"
+   ],
+   "categories": [
+    "Medicinteknik & läkemedel"
+   ],
+   "value_sek": 168000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830090-2026",
+   "score": 0
+  },
+  {
+   "id": "830072-2026",
+   "title": "TI-2609071318 Välfärdsteknik inom vård och omsorg",
+   "buyer": "Telge Inköp AB",
+   "city": "Södertälje",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-15",
+   "type": "cn-standard",
+   "cpv": [
+    "72220000"
+   ],
+   "categories": [
+    "IT-tjänster"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830072-2026",
+   "score": 30
+  },
+  {
+   "id": "830023-2026",
+   "title": "Tripflares",
+   "buyer": "FMV",
+   "city": "Stockholm",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm"
+   ],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-standard",
+   "cpv": [
+    "24600000",
+    "24610000"
+   ],
+   "categories": [
+    "Kemikalier"
+   ],
+   "value_sek": 85000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/830023-2026",
+   "score": 0
+  },
+  {
+   "id": "829906-2026",
+   "title": "Fire training modules (2)",
+   "buyer": "Räddningstjänsten Östra Götaland",
+   "city": "Norrköping",
+   "region": "Östergötland",
+   "regions": [
+    "Östergötland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-standard",
+   "cpv": [
+    "34152000"
+   ],
+   "categories": [
+    "Fordon & transportmedel"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/829906-2026",
+   "score": 0
+  },
+  {
+   "id": "829895-2026",
+   "title": "Läkartjänster 2026:1",
+   "buyer": "Kriminalvården",
+   "city": "NORRKÖPING",
+   "region": "Södermanland",
+   "regions": [
+    "Södermanland",
+    "Gävleborg",
+    "Örebro",
+    "Västra Götaland",
+    "Stockholm",
+    "Västerbotten",
+    "Skåne",
+    "Västernorrland",
+    "Östergötland",
+    "Västmanland",
+    "Norrbotten",
+    "Jämtland",
+    "Blekinge",
+    "Jönköping",
+    "Uppsala"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-06",
+   "type": "cn-standard",
+   "cpv": [
+    "85120000"
+   ],
+   "categories": [
+    "Vård & omsorg"
+   ],
+   "value_sek": 64000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/829895-2026",
+   "score": 0
+  },
+  {
+   "id": "829885-2026",
+   "title": "Skötsel av offentlig belysning för Lysekils kommun vers.2",
+   "buyer": "Lysekils kommun",
+   "city": "Lysekil",
+   "region": "Västra Götaland",
+   "regions": [
+    "Västra Götaland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-29",
+   "type": "cn-standard",
+   "cpv": [
+    "34928500",
+    "34928510",
+    "34928520",
+    "34928530",
+    "50000000",
+    "50232000",
+    "50232100"
+   ],
+   "categories": [
+    "Fordon & transportmedel",
+    "Service & underhåll"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/829885-2026",
+   "score": 10
+  },
+  {
+   "id": "829710-2026",
+   "title": "Effektiva utskrifter Region Norrbotten",
+   "buyer": "Region Norrbotten",
+   "city": "Luleå",
+   "region": "Norrbotten",
+   "regions": [
+    "Norrbotten"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-30",
+   "type": "cn-standard",
+   "cpv": [
+    "30125000",
+    "30232100",
+    "30232110",
+    "30232130",
+    "30232150"
+   ],
+   "categories": [
+    "Datorer & kontorsutrustning"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/829710-2026",
+   "score": 10
+  },
+  {
+   "id": "829351-2026",
+   "title": "Sim-och badartiklar",
+   "buyer": "Upphandlingscenter Falun Borlänge-regionen",
+   "city": "Ludvika",
+   "region": "",
+   "regions": [],
+   "published": "2026-11-30",
+   "deadline": "2026-12-29",
+   "type": "cn-standard",
+   "cpv": [
+    "35112000",
+    "37520000",
+    "37529100"
+   ],
+   "categories": [
+    "Sport & fritidsutrustning",
+    "Säkerhet & räddning"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/829351-2026",
+   "score": 10
+  },
+  {
+   "id": "829065-2026",
+   "title": "Halvvarm massabeläggning och avvattning Uppsala län C22 2027-2028",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Uppsala",
+   "regions": [
+    "Uppsala"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-25",
+   "type": "cn-standard",
+   "cpv": [
+    "45233222"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": 67100000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/829065-2026",
+   "score": 0
+  },
+  {
+   "id": "829056-2026",
+   "title": "Värmebeläggning i Uppsala län C37 2027-2029",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Uppsala",
+   "regions": [
+    "Uppsala"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-02-01",
+   "type": "cn-standard",
+   "cpv": [
+    "45233222"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": 89027000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/829056-2026",
+   "score": 0
+  },
+  {
+   "id": "829042-2026",
+   "title": "DIS Bemanningstjänster",
+   "buyer": "Sandvikens kommun",
+   "city": "Sandviken",
+   "region": "Gävleborg",
+   "regions": [
+    "Gävleborg"
+   ],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-standard",
+   "cpv": [
+    "79610000",
+    "79620000"
+   ],
+   "categories": [
+    "Företagstjänster"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/829042-2026",
+   "score": 18
+  },
+  {
+   "id": "829034-2026",
+   "title": "NBE 3630 Norrbotniabanan - Anläggningsentreprenad Innervik",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Västerbotten",
+   "regions": [
+    "Västerbotten"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-03-04",
+   "type": "cn-standard",
+   "cpv": [
+    "45230000"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": 455000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/829034-2026",
+   "score": 0
+  },
+  {
+   "id": "828979-2026",
+   "title": "Ramavtal Manuella rullstolar",
+   "buyer": "Uppsala kommun",
+   "city": "UPPSALA",
+   "region": "Uppsala",
+   "regions": [
+    "Uppsala"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-18",
+   "type": "cn-standard",
+   "cpv": [
+    "33196000"
+   ],
+   "categories": [
+    "Medicinteknik & läkemedel"
+   ],
+   "value_sek": 720000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828979-2026",
+   "score": 10
+  },
+  {
+   "id": "828919-2026",
+   "title": "Möbler och inredning",
+   "buyer": "Kungsbacka kommun",
+   "city": "KUNGSBACKA",
+   "region": "Västra Götaland",
+   "regions": [
+    "Västra Götaland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-03",
+   "type": "cn-standard",
+   "cpv": [
+    "39100000",
+    "39110000",
+    "39120000",
+    "39130000",
+    "39160000",
+    "39161000",
+    "39200000",
+    "39515100"
+   ],
+   "categories": [
+    "Möbler & inredning"
+   ],
+   "value_sek": 195000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828919-2026",
+   "score": 10
+  },
+  {
+   "id": "828857-2026",
+   "title": "DV-QKD systems",
+   "buyer": "RISE RESEARCH INSTITUTES OF SWEDEN AB",
+   "city": "BORÅS",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-06",
+   "type": "cn-standard",
+   "cpv": [
+    "32522000"
+   ],
+   "categories": [
+    "Telekom & AV"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828857-2026",
+   "score": 0
+  },
+  {
+   "id": "828851-2026",
+   "title": "Ramavtal konsulttjänster inom Railsys, expertkompetens järnvägskapacitet infrastrukturutformning och tågplanering",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Dalarna",
+   "regions": [
+    "Dalarna"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-20",
+   "type": "cn-standard",
+   "cpv": [
+    "71000000"
+   ],
+   "categories": [
+    "Arkitekt- & teknikkonsult"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828851-2026",
+   "score": 0
+  },
+  {
+   "id": "828850-2026",
+   "title": "Konsultstöd Samhällsnytta 2026",
+   "buyer": "Karlstads universitets Samhällsnytta AB",
+   "city": "Karlstad",
+   "region": "Värmland",
+   "regions": [
+    "Värmland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2026-12-28",
+   "type": "cn-standard",
+   "cpv": [
+    "73000000"
+   ],
+   "categories": [
+    "Forskning & utveckling"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828850-2026",
+   "score": 10
+  },
+  {
+   "id": "828808-2026",
+   "title": "Besiktning av elanläggningar",
+   "buyer": "Sinfra",
+   "city": "Stockholm",
+   "region": "",
+   "regions": [],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-standard",
+   "cpv": [
+    "71314100",
+    "71356100",
+    "71630000"
+   ],
+   "categories": [
+    "Arkitekt- & teknikkonsult"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828808-2026",
+   "score": 0
+  },
+  {
+   "id": "828749-2026",
+   "title": "Kross, grus- och jordmassor",
+   "buyer": "Upplands-Bro kommun",
+   "city": "Kungsängen",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-11",
+   "type": "cn-standard",
+   "cpv": [
+    "14210000",
+    "14212400"
+   ],
+   "categories": [
+    "Gruvprodukter"
+   ],
+   "value_sek": 4200000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828749-2026",
+   "score": 10
+  },
+  {
+   "id": "828609-2026",
+   "title": "Yrkesförare Buss 2027",
+   "buyer": "Arbetsförmedlingen",
+   "city": "STOCKHOLM",
+   "region": "Norrbotten",
+   "regions": [
+    "Norrbotten",
+    "Västmanland",
+    "Dalarna",
+    "Örebro",
+    "Västra Götaland",
+    "Halland",
+    "Östergötland",
+    "Blekinge"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-10",
+   "type": "cn-social",
+   "cpv": [
+    "80000000",
+    "80500000",
+    "80530000"
+   ],
+   "categories": [
+    "Utbildning"
+   ],
+   "value_sek": 450232000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828609-2026",
+   "score": 0
+  },
+  {
+   "id": "828585-2026",
+   "title": "Digitala- och lärarledda brandskyddsutbildningar",
+   "buyer": "Region Skåne, Koncernstab inköp och ekonomistyrning",
+   "city": "KRISTIANSTAD",
+   "region": "",
+   "regions": [],
+   "published": "2026-11-30",
+   "deadline": "2026-12-17",
+   "type": "cn-standard",
+   "cpv": [
+    "71317000",
+    "71317200",
+    "71317210",
+    "72250000",
+    "75251110",
+    "80330000",
+    "80420000",
+    "80500000",
+    "80510000",
+    "80511000",
+    "80550000"
+   ],
+   "categories": [
+    "Arkitekt- & teknikkonsult",
+    "IT-tjänster",
+    "Offentlig förvaltning",
+    "Utbildning"
+   ],
+   "value_sek": 32000000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828585-2026",
+   "score": 40
+  },
+  {
+   "id": "828549-2026",
+   "title": "Resebyråtjänster",
+   "buyer": "Hässleholms kommun",
+   "city": "Hässleholm",
+   "region": "Skåne",
+   "regions": [
+    "Skåne"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-07",
+   "type": "cn-standard",
+   "cpv": [
+    "63000000",
+    "63500000",
+    "63510000"
+   ],
+   "categories": [
+    "Resor & logistik"
+   ],
+   "value_sek": 12400000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828549-2026",
+   "score": 10
+  },
+  {
+   "id": "828448-2026",
+   "title": "Potatis",
+   "buyer": "Värnamo kommun",
+   "city": "Värnamo",
+   "region": "Jönköping",
+   "regions": [
+    "Jönköping"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-12",
+   "type": "cn-standard",
+   "cpv": [
+    "03212100",
+    "15000000",
+    "15310000",
+    "15312000"
+   ],
+   "categories": [
+    "Jordbruk & skog",
+    "Livsmedel"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828448-2026",
+   "score": 10
+  },
+  {
+   "id": "828401-2026",
+   "title": "Yrkesförare Lastbil 2027",
+   "buyer": "Arbetsförmedlingen",
+   "city": "STOCKHOLM",
+   "region": "Norrbotten",
+   "regions": [
+    "Norrbotten",
+    "Västernorrland",
+    "Dalarna",
+    "Örebro",
+    "Västmanland",
+    "Kronoberg",
+    "Skåne"
+   ],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-social",
+   "cpv": [
+    "80000000",
+    "80500000",
+    "80530000"
+   ],
+   "categories": [
+    "Utbildning"
+   ],
+   "value_sek": 1109365000,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828401-2026",
+   "score": 0
+  },
+  {
+   "id": "828327-2026",
+   "title": "Grönyteskötsel till Kultur och fritid",
+   "buyer": "Vellinge kommun",
+   "city": "Vellinge",
+   "region": "Skåne",
+   "regions": [
+    "Skåne"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-12",
+   "type": "cn-standard",
+   "cpv": [
+    "45212290",
+    "77314000",
+    "77320000"
+   ],
+   "categories": [
+    "Bygg & anläggning",
+    "Park, skog & grönyta"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828327-2026",
+   "score": 10
+  },
+  {
+   "id": "828227-2026",
+   "title": "Byggnadsarbeten, Ramavtal",
+   "buyer": "Norrtälje kommun",
+   "city": "Norrtälje",
+   "region": "Stockholm",
+   "regions": [
+    "Stockholm"
+   ],
+   "published": "2026-11-30",
+   "deadline": "",
+   "type": "cn-standard",
+   "cpv": [
+    "45000000"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828227-2026",
+   "score": 10
+  },
+  {
+   "id": "828184-2026",
+   "title": "Ramavtal Alléåtgärder Mellersta Regionen",
+   "buyer": "Trafikverket Myndighet",
+   "city": "BORLÄNGE",
+   "region": "Uppsala",
+   "regions": [
+    "Uppsala",
+    "Södermanland",
+    "Örebro",
+    "Västmanland",
+    "Värmland",
+    "Dalarna",
+    "Gävleborg"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-27",
+   "type": "cn-standard",
+   "cpv": [
+    "45000000"
+   ],
+   "categories": [
+    "Bygg & anläggning"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828184-2026",
+   "score": 10
+  },
+  {
+   "id": "828175-2026",
+   "title": "Långtids EKG, Holter",
+   "buyer": "Region Västernorrland",
+   "city": "Härnösand",
+   "region": "Västernorrland",
+   "regions": [
+    "Västernorrland"
+   ],
+   "published": "2026-11-30",
+   "deadline": "2027-01-13",
+   "type": "cn-social",
+   "cpv": [
+    "85100000",
+    "85140000",
+    "85148000"
+   ],
+   "categories": [
+    "Vård & omsorg"
+   ],
+   "value_sek": null,
+   "url": "https://ted.europa.eu/sv/notice/-/detail/828175-2026",
+   "score": 10
+  },
   {
    "id": "828123-2026",
    "title": "Ramavtal mark- och beläggningsarbeten",
@@ -14588,28 +15991,6 @@
    "score": 0
   },
   {
-   "id": "794065-2026",
-   "title": "Asktransporter Igelstaverket, Fittjaverket, Skogås, HMC & Geneta",
-   "buyer": "Söderenergi AB",
-   "city": "Södertälje",
-   "region": "",
-   "regions": [],
-   "published": "2026-11-16",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "60181000",
-    "90512000"
-   ],
-   "categories": [
-    "Avfall, städ & miljö",
-    "Transporter"
-   ],
-   "value_sek": 10000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/794065-2026",
-   "score": 0
-  },
-  {
    "id": "793996-2026",
    "title": "Expertkonsult IT-plattformar och digital arbetsplats",
    "buyer": "Umeå universitet",
@@ -14695,26 +16076,6 @@
    "value_sek": null,
    "url": "https://ted.europa.eu/sv/notice/-/detail/793786-2026",
    "score": 8
-  },
-  {
-   "id": "793760-2026",
-   "title": "Omhändertagande av askor",
-   "buyer": "Söderenergi AB",
-   "city": "Södertälje",
-   "region": "",
-   "regions": [],
-   "published": "2026-11-16",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "90513400"
-   ],
-   "categories": [
-    "Avfall, städ & miljö"
-   ],
-   "value_sek": 39000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/793760-2026",
-   "score": 0
   },
   {
    "id": "793754-2026",
@@ -18678,32 +20039,6 @@
    "score": 20
   },
   {
-   "id": "783275-2026",
-   "title": "Städmaskiner 2026",
-   "buyer": "Nacka kommun",
-   "city": "NACKA",
-   "region": "Stockholm",
-   "regions": [
-    "Stockholm"
-   ],
-   "published": "2026-11-11",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "42000000",
-    "42900000",
-    "50000000",
-    "50530000"
-   ],
-   "categories": [
-    "Industrimaskiner",
-    "Service & underhåll"
-   ],
-   "value_sek": 1760000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/783275-2026",
-   "score": 10
-  },
-  {
    "id": "783122-2026",
    "title": "Tillverkning av papperskorgar",
    "buyer": "Fastighets- och gatukontoret (FGK)",
@@ -19742,31 +21077,6 @@
    "value_sek": null,
    "url": "https://ted.europa.eu/sv/notice/-/detail/779651-2026",
    "score": 8
-  },
-  {
-   "id": "779629-2026",
-   "title": "Förmånscyklar",
-   "buyer": "REGION HALLAND",
-   "city": "Halmstad",
-   "region": "Halland",
-   "regions": [
-    "Halland"
-   ],
-   "published": "2026-11-10",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "34430000",
-    "66000000",
-    "66114000"
-   ],
-   "categories": [
-    "Finans & försäkring",
-    "Fordon & transportmedel"
-   ],
-   "value_sek": null,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/779629-2026",
-   "score": 10
   },
   {
    "id": "779418-2026",
@@ -27025,50 +28335,6 @@
    "score": 0
   },
   {
-   "id": "760071-2026",
-   "title": "Varvsöversyn vägfärja VF322/Göta",
-   "buyer": "Trafikverket Myndighet",
-   "city": "BORLÄNGE",
-   "region": "Stockholm",
-   "regions": [
-    "Stockholm",
-    "Uppsala",
-    "Södermanland",
-    "Östergötland",
-    "Örebro",
-    "Västmanland",
-    "Jönköping",
-    "Kronoberg",
-    "Kalmar",
-    "Gotland",
-    "Blekinge",
-    "Skåne",
-    "Halland",
-    "Västra Götaland",
-    "Värmland",
-    "Dalarna",
-    "Gävleborg",
-    "Västernorrland",
-    "Jämtland",
-    "Västerbotten",
-    "Norrbotten"
-   ],
-   "published": "2026-11-02",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "50200000",
-    "50240000",
-    "50241100"
-   ],
-   "categories": [
-    "Service & underhåll"
-   ],
-   "value_sek": 4000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/760071-2026",
-   "score": 0
-  },
-  {
    "id": "760059-2026",
    "title": "Slamhantering",
    "buyer": "Nynäshamn kommun",
@@ -27533,26 +28799,6 @@
    ],
    "value_sek": 100000000,
    "url": "https://ted.europa.eu/sv/notice/-/detail/758877-2026",
-   "score": 0
-  },
-  {
-   "id": "758870-2026",
-   "title": "Godisnappar Tivoli med nyckelband",
-   "buyer": "Liseberg AB",
-   "city": "GÖTEBORG",
-   "region": "",
-   "regions": [],
-   "published": "2026-11-02",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "15000000"
-   ],
-   "categories": [
-    "Livsmedel"
-   ],
-   "value_sek": 5000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/758870-2026",
    "score": 0
   },
   {
@@ -28937,26 +30183,6 @@
    "score": 0
   },
   {
-   "id": "756062-2026",
-   "title": "Golvstående mobilt operationsmikroskop",
-   "buyer": "Region Uppsala",
-   "city": "Uppsala",
-   "region": "",
-   "regions": [],
-   "published": "2026-10-30",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "33000000"
-   ],
-   "categories": [
-    "Medicinteknik & läkemedel"
-   ],
-   "value_sek": 4200000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/756062-2026",
-   "score": 10
-  },
-  {
    "id": "755990-2026",
    "title": "Nyttjanderätt och uthyrning av parkeringsytor",
    "buyer": "Aktiebolaget Kristianstadsbyggen",
@@ -29515,33 +30741,6 @@
    "score": 10
   },
   {
-   "id": "753534-2026",
-   "title": "Tillsyn och skötsel utemiljö",
-   "buyer": "Aktiebolaget Bollnäs Bostäder",
-   "city": "BOLLNÄS",
-   "region": "Gävleborg",
-   "regions": [
-    "Gävleborg"
-   ],
-   "published": "2026-10-30",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "77310000",
-    "77313000",
-    "77314000",
-    "90620000",
-    "90630000"
-   ],
-   "categories": [
-    "Avfall, städ & miljö",
-    "Park, skog & grönyta"
-   ],
-   "value_sek": 63000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/753534-2026",
-   "score": 0
-  },
-  {
    "id": "753389-2026",
    "title": "NY100136 Heliotropen etapp 2, totalentreprenad - förhandlat förfarande",
    "buyer": "MKB Fastighets Aktiebolag",
@@ -29856,29 +31055,6 @@
    "value_sek": null,
    "url": "https://ted.europa.eu/sv/notice/-/detail/752200-2026",
    "score": 18
-  },
-  {
-   "id": "752066-2026",
-   "title": "Upphandlingsstöd och beställarstöd för beläggningsarbeten",
-   "buyer": "Karlskoga Kommun",
-   "city": "Karlskoga",
-   "region": "Örebro",
-   "regions": [
-    "Örebro"
-   ],
-   "published": "2026-10-29",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "71310000",
-    "71311000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": null,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/752066-2026",
-   "score": 10
   },
   {
    "id": "752019-2026",
@@ -30397,52 +31573,6 @@
    "value_sek": null,
    "url": "https://ted.europa.eu/sv/notice/-/detail/749438-2026",
    "score": 10
-  },
-  {
-   "id": "749370-2026",
-   "title": "Detaljhandel av livsmedel och dagligvaror i konsumentförpackning",
-   "buyer": "Region Kronoberg",
-   "city": "VÄXJÖ",
-   "region": "Kronoberg",
-   "regions": [
-    "Kronoberg"
-   ],
-   "published": "2026-10-29",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "15000000",
-    "15800000"
-   ],
-   "categories": [
-    "Livsmedel"
-   ],
-   "value_sek": 8000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/749370-2026",
-   "score": 10
-  },
-  {
-   "id": "749334-2026",
-   "title": "Planeringsverktyg för vård och omsorg",
-   "buyer": "Mölndals stad",
-   "city": "MÖLNDAL",
-   "region": "",
-   "regions": [],
-   "published": "2026-10-29",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "48814000",
-    "72200000",
-    "72260000"
-   ],
-   "categories": [
-    "IT-tjänster",
-    "Programvara & system"
-   ],
-   "value_sek": 8000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/749334-2026",
-   "score": 30
   },
   {
    "id": "749316-2026",
@@ -31158,31 +32288,6 @@
    "score": 0
   },
   {
-   "id": "746338-2026",
-   "title": "ICP MS-MS",
-   "buyer": "Region Örebro Län",
-   "city": "ÖREBRO",
-   "region": "Örebro",
-   "regions": [
-    "Örebro"
-   ],
-   "published": "2026-10-28",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "33100000",
-    "38000000",
-    "38430000"
-   ],
-   "categories": [
-    "Labb & mätinstrument",
-    "Medicinteknik & läkemedel"
-   ],
-   "value_sek": 4500000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/746338-2026",
-   "score": 10
-  },
-  {
    "id": "746127-2026",
    "title": "Basunderhåll järnväg Banorna i Bergslagen Väst",
    "buyer": "Trafikverket Myndighet",
@@ -31250,28 +32355,6 @@
    "value_sek": 15000000,
    "url": "https://ted.europa.eu/sv/notice/-/detail/745389-2026",
    "score": 20
-  },
-  {
-   "id": "745176-2026",
-   "title": "Ramavtal konsulttjänster, Arkitektuppdrag",
-   "buyer": "Region Dalarna",
-   "city": "FALUN",
-   "region": "",
-   "regions": [],
-   "published": "2026-10-27",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "71000000",
-    "71200000",
-    "71310000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": 30000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/745176-2026",
-   "score": 10
   },
   {
    "id": "745107-2026",
@@ -31566,27 +32649,6 @@
    "score": 10
   },
   {
-   "id": "742851-2026",
-   "title": "Ramavtal konsulttjänster, Brand",
-   "buyer": "Region Dalarna",
-   "city": "FALUN",
-   "region": "",
-   "regions": [],
-   "published": "2026-10-27",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "71000000",
-    "71300000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": 6000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/742851-2026",
-   "score": 10
-  },
-  {
    "id": "742787-2026",
    "title": "Grävning och installation av serviskablar hos privatkunder",
    "buyer": "Jönköping Energi AB",
@@ -31609,27 +32671,6 @@
    "value_sek": null,
    "url": "https://ted.europa.eu/sv/notice/-/detail/742787-2026",
    "score": 0
-  },
-  {
-   "id": "742785-2026",
-   "title": "Ramavtal konsulttjänster, VVS",
-   "buyer": "Region Dalarna",
-   "city": "FALUN",
-   "region": "",
-   "regions": [],
-   "published": "2026-10-27",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "71000000",
-    "71300000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": 20000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/742785-2026",
-   "score": 10
   },
   {
    "id": "742756-2026",
@@ -31735,27 +32776,6 @@
    "score": 10
   },
   {
-   "id": "742053-2026",
-   "title": "Ramavtal konsulttjänster, Sprinkler",
-   "buyer": "Region Dalarna",
-   "city": "FALUN",
-   "region": "",
-   "regions": [],
-   "published": "2026-10-27",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "71000000",
-    "71300000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": 3000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/742053-2026",
-   "score": 10
-  },
-  {
    "id": "741920-2026",
    "title": "Stationstankning (Tankstationer) Dynamiskt inköpssystem (DIS)",
    "buyer": "Region Gotland",
@@ -31827,27 +32847,6 @@
    "value_sek": null,
    "url": "https://ted.europa.eu/sv/notice/-/detail/741312-2026",
    "score": 0
-  },
-  {
-   "id": "741243-2026",
-   "title": "Ramavtal konsulttjänster, Byggnadskonstruktörer",
-   "buyer": "Region Dalarna",
-   "city": "FALUN",
-   "region": "",
-   "regions": [],
-   "published": "2026-10-27",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "71000000",
-    "71300000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": 5000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/741243-2026",
-   "score": 10
   },
   {
    "id": "740897-2026",
@@ -34208,30 +35207,6 @@
    "score": 30
   },
   {
-   "id": "715209-2026",
-   "title": "Upphandling av lokalvårds- och fönsterputstjänster för Polisregion Nord polisområde Norrbotten",
-   "buyer": "Polismyndigheten",
-   "city": "Stockholm",
-   "region": "Norrbotten",
-   "regions": [
-    "Norrbotten"
-   ],
-   "published": "2026-10-16",
-   "deadline": "2026-11-29",
-   "type": "cn-standard",
-   "cpv": [
-    "90910000",
-    "90911200",
-    "90919200"
-   ],
-   "categories": [
-    "Avfall, städ & miljö"
-   ],
-   "value_sek": 80000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/715209-2026",
-   "score": 10
-  },
-  {
    "id": "715151-2026",
    "title": "Totalentreprenad av Resecentrum; nybyggnation av bussterminal och infrastruktur",
    "buyer": "Lerums kommun",
@@ -34256,238 +35231,6 @@
    "value_sek": 80000000,
    "url": "https://ted.europa.eu/sv/notice/-/detail/715151-2026",
    "score": 10
-  },
-  {
-   "id": "714942-2026",
-   "title": "Miljökonsulttjänster",
-   "buyer": "Försvarsmakten",
-   "city": "Sockholm",
-   "region": "",
-   "regions": [],
-   "published": "2026-10-15",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "71313000",
-    "71313400",
-    "71313440",
-    "90711000",
-    "90711300",
-    "90711400",
-    "90713000",
-    "90714500"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult",
-    "Avfall, städ & miljö"
-   ],
-   "value_sek": null,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/714942-2026",
-   "score": 0
-  },
-  {
-   "id": "714814-2026",
-   "title": "E3 Utförandeentreprenad BEST-dubbelspår Bohusbanan, Projekt Lundbyleden- Brunnsbo station inom Göteborgs stad, Västra Götalands län.",
-   "buyer": "Trafikverket Myndighet",
-   "city": "BORLÄNGE",
-   "region": "Västra Götaland",
-   "regions": [
-    "Västra Götaland"
-   ],
-   "published": "2026-10-15",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "45234100",
-    "45234112",
-    "45234116"
-   ],
-   "categories": [
-    "Bygg & anläggning"
-   ],
-   "value_sek": 120000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/714814-2026",
-   "score": 10
-  },
-  {
-   "id": "714655-2026",
-   "title": "Småskalig elproduktion med ORC-system",
-   "buyer": "Sinfra",
-   "city": "Stockholm",
-   "region": "Stockholm",
-   "regions": [
-    "Stockholm"
-   ],
-   "published": "2026-10-15",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "31121000",
-    "31121110"
-   ],
-   "categories": [
-    "El & belysning"
-   ],
-   "value_sek": null,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/714655-2026",
-   "score": 0
-  },
-  {
-   "id": "714405-2026",
-   "title": "Lönesystem till Länsstyrelserna",
-   "buyer": "Länsstyrelsen i Västra Götalands Län",
-   "city": "GÖTEBORG",
-   "region": "Västra Götaland",
-   "regions": [
-    "Västra Götaland"
-   ],
-   "published": "2026-10-15",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "48000000",
-    "48450000",
-    "79211110"
-   ],
-   "categories": [
-    "Företagstjänster",
-    "Programvara & system"
-   ],
-   "value_sek": 100000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/714405-2026",
-   "score": 20
-  },
-  {
-   "id": "713852-2026",
-   "title": "Miljötekniska konsultinventeringstjänster",
-   "buyer": "Jönköpings kommun",
-   "city": "Jönköping",
-   "region": "Jönköping",
-   "regions": [
-    "Jönköping"
-   ],
-   "published": "2026-10-15",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "71310000",
-    "71313000",
-    "71600000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": null,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/713852-2026",
-   "score": 10
-  },
-  {
-   "id": "713261-2026",
-   "title": "DIS Tekniska konsulttjänster Östersunds kommun",
-   "buyer": "Östersunds kommun",
-   "city": "ÖSTERSUND",
-   "region": "",
-   "regions": [],
-   "published": "2026-10-15",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "71310000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": 5000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/713261-2026",
-   "score": 10
-  },
-  {
-   "id": "712484-2026",
-   "title": "För utförande av TSK- och varmmassabeläggning inom projekt E45 Stallbacka – Trestad C i Västra regionen 2027-2028",
-   "buyer": "Trafikverket Myndighet",
-   "city": "BORLÄNGE",
-   "region": "Västra Götaland",
-   "regions": [
-    "Västra Götaland"
-   ],
-   "published": "2026-10-15",
-   "deadline": "2026-11-30",
-   "type": "cn-standard",
-   "cpv": [
-    "45233139",
-    "45233220",
-    "45233222"
-   ],
-   "categories": [
-    "Bygg & anläggning"
-   ],
-   "value_sek": 80000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/712484-2026",
-   "score": 10
-  },
-  {
-   "id": "712446-2026",
-   "title": "Drift av mammografiverksamhet",
-   "buyer": "Region Uppsala",
-   "city": "Uppsala",
-   "region": "Uppsala",
-   "regions": [
-    "Uppsala"
-   ],
-   "published": "2026-10-15",
-   "deadline": "",
-   "type": "cn-social",
-   "cpv": [
-    "85111000"
-   ],
-   "categories": [
-    "Vård & omsorg"
-   ],
-   "value_sek": 17000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/712446-2026",
-   "score": 10
-  },
-  {
-   "id": "711946-2026",
-   "title": "Avfallsfordon 2-fack",
-   "buyer": "Ystad Kommun",
-   "city": "YSTAD",
-   "region": "",
-   "regions": [],
-   "published": "2026-10-15",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "34144510"
-   ],
-   "categories": [
-    "Fordon & transportmedel"
-   ],
-   "value_sek": 2500000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/711946-2026",
-   "score": 10
-  },
-  {
-   "id": "711695-2026",
-   "title": "Upphandling av Schema- och Bemanningssystem, VMKF",
-   "buyer": "Västra Mälardalens Kommunalförbund",
-   "city": "KÖPING",
-   "region": "Västmanland",
-   "regions": [
-    "Västmanland"
-   ],
-   "published": "2026-10-15",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "72000000"
-   ],
-   "categories": [
-    "IT-tjänster"
-   ],
-   "value_sek": 55000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/711695-2026",
-   "score": 30
   }
  ]
 }
