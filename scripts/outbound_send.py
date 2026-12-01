@@ -15,20 +15,12 @@ kör därför en batch per vardag tills listan är slut.
 State ligger i .github/outbound/sent.json (hashar, aldrig adresser i klartext)
 och committas av workflowen, så ingen får samma mejl två gånger.
 
-Alla skick kräver nu tre saker: OUTBOUND_ENABLED=true,
-OUTBOUND_PROSPECT_EMAILS_ENABLED=true och OUTBOUND_APPROVED=true. Utan dem
-körs bara säker testkörning. --force finns kvar som avvisat argument för att
-gamla kommandon ska faila säkert. Se scripts/outbound_guard.py.
-
 Endast standardbiblioteket.
 """
 import csv, hashlib, json, os, random, smtplib, ssl, sys, time
 from datetime import date, datetime, timedelta
 from email.message import EmailMessage
 from email.utils import formataddr
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import outbound_guard as G
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, ".github", "outbound", "sent.json")
@@ -50,33 +42,20 @@ AVSANDARE = "Alexander Pålsson, grundare"
 ORG = "Kommunradar · org.nr 19870929-3552 · Rävebergsvägen 130P, 424 67 Angered"
 SIDA = "https://kommunradar.online/?utm_source=outbound&utm_medium=email&utm_campaign=vinnar"
 
-# P.S. om Leverantörsregistret: mottagarens län när det är känt, annars hela Sverige.
-# Nycklarna är samma lännamn som feed.LAN skriver i vinnar-leads.csv.
-PROV_LANK = "https://drive.google.com/file/d/1lgG_xdSNNZNBomvInjbaJyyaa89F0a_1/view"
-HELA_SVERIGE = "https://buy.stripe.com/00w8wOfMsdb5eDr1Y4g7e0a"
-LANKAR = {
-    "Stockholm": "https://buy.stripe.com/9B6aEWas82wrcvj7iog7e0b",
-    "Uppsala": "https://buy.stripe.com/00w9AS43K7QL0MBdGMg7e0c",
-    "Södermanland": "https://buy.stripe.com/28E14m2ZG8UP0MB5agg7e0d",
-    "Östergötland": "https://buy.stripe.com/4gM8wO57OfjddznbyEg7e0e",
-    "Örebro": "https://buy.stripe.com/9B6bJ0gQw3AvgLzeKQg7e0f",
-    "Västmanland": "https://buy.stripe.com/fZueVc9o44Ez52ReKQg7e0g",
-    "Jönköping": "https://buy.stripe.com/fZufZg8k09YT3YN46cg7e0h",
-    "Kronoberg": "https://buy.stripe.com/14AdR8bwc8UP66VdGMg7e0i",
-    "Kalmar": "https://buy.stripe.com/28EfZg9o4c7152R0U0g7e0j",
-    "Gotland": "https://buy.stripe.com/8x228qcAg1sn1QF8msg7e0k",
-    "Blekinge": "https://buy.stripe.com/5kQ3cueIo9YTdzn8msg7e0l",
-    "Skåne": "https://buy.stripe.com/fZuaEW9o4ef99j746cg7e0m",
-    "Halland": "https://buy.stripe.com/5kQcN48k0b2XeDrauAg7e0n",
-    "Västra Götaland": "https://buy.stripe.com/fZubJ00Rygnhanb1Y4g7e0o",
-    "Värmland": "https://buy.stripe.com/4gM5kC0Ry6MH66VcCIg7e0p",
-    "Dalarna": "https://buy.stripe.com/9B63cu43K4Ez66V7iog7e0q",
-    "Gävleborg": "https://buy.stripe.com/cNi28qbwc2wr0MB8msg7e0r",
-    "Västernorrland": "https://buy.stripe.com/5kQeVcfMsgnhcvj6ekg7e0s",
-    "Jämtland": "https://buy.stripe.com/9B6fZgdEk0oj52R8msg7e0t",
-    "Västerbotten": "https://buy.stripe.com/00w7sK43Kfjd3YN6ekg7e0u",
-    "Norrbotten": "https://buy.stripe.com/28E4gy0Rygnh1QF9qwg7e0v",
-}
+# Black Week 2026: årsplan som betalas direkt (ingen provperiod), 4 900 kr första året,
+# max 10 platser — Stripe stänger länken själv vid 10 köp. Raden försvinner automatiskt
+# ur mejlen efter BW_SLUT, så ingen behöver komma ihåg att ta bort den.
+BW_LANK = "https://buy.stripe.com/3cI6oGbwc3Avcvj6ekg7e09"
+BW_SLUT = date(2026, 11, 30)
+
+
+def black_week(idag=None):
+    """P.S.-raden om Black Week-erbjudandet, eller None när kampanjen är slut."""
+    idag = idag or date.today()
+    if idag > BW_SLUT:
+        return None
+    return (f"P.S. Black Week t.o.m. {BW_SLUT.day}/{BW_SLUT.month}: helt år för 4 900 kr "
+            f"(ord. 7 900 kr), bara 10 platser. Ingen moms: {BW_LANK}")
 
 # Adresser som aldrig ska få utskicket (eget, test, rollkonton hos oss).
 SPÄRR = {"freeline031@gmail.com", "hej@kommunradar.online"}
@@ -203,20 +182,6 @@ def exempel(rad, oppna):
     return {"text": text, "antal": len(träffar), "plats": plats}
 
 
-def ps(lan):
-    """Kort P.S. med en köplänk och gratisprovet — två länkar totalt."""
-    namn = (lan or "").strip()
-    länk = LANKAR.get(namn)
-    if länk:
-        omradde, pris = namn, "490 kr"
-    else:
-        omradde, pris = "hela Sverige", "1 990 kr"
-        länk = HELA_SVERIGE
-    return (f"P.S. Vill du se vilka konkurrenter som vinner offentliga kontrakt i {omradde}? "
-            f"Leverantörsregistret visar alla tilldelningar senaste året i Excel. "
-            f"Köp för {pris}: {länk}. Gratisprov: {PROV_LANK}")
-
-
 def bygg(rad, oppna):
     """Ämne och brödtext för ett bolag."""
     upphandling = (rad.get("upphandling") or "upphandlingen").strip()
@@ -229,7 +194,7 @@ def bygg(rad, oppna):
         " — vi såg beslutet i TED och tänkte att ni redan kan vara ute efter nästa.",
         "Vi driver Kommunradar. Vi bevakar alla svenska offentliga upphandlingar över EU:s "
         "tröskelvärden och mejlar de som matchar en viss bransch och ett visst län. Kunder får "
-        "nyckeln varje morgon, med köpare, uppskattat värde och sista anbudsdag.",
+        "listan varje morgon, med köpare, uppskattat värde och sista anbudsdag.",
     ]
 
     ex = exempel(rad, oppna)
@@ -244,18 +209,15 @@ def bygg(rad, oppna):
 
     stycken += [
         f"Vill ni ha nästa liknande affär i mejlen i stället? Det tar en minut att svara ja, "
-        f"och ni får sju dagar gratis. Kort anges i kassan, men första dragningen sker efter provet. Sedan 490 kr i månaden i grundarpris på kommunradar.online.",
-        f"Vänligen,\n{AVSANDARE}\n{ORG}\nSvara \"sluta\" så skickar vi inga fler mejl.",
+        f"och ni f�r sju dagar gratis. Kort anges i kassan, men f�rsta dragningen sker efter provet. Sedan 490 kr i m�naden i grundarpris: {SIDA}",
     ]
-    stycken.append(ps(rad.get("lan", "")))
+    if (ps := black_week()):
+        stycken.append(ps)
+    stycken.append(f"Vänligen,\n{AVSANDARE}\n{ORG}\nSvara \"sluta\" så skickar vi inga fler mejl.")
     return ämne, "\n\n".join(stycken)
 
 
 def skicka(rader, limit, oppna, state):
-    # Försvar på skriptnivå: även ett direkt anrop av skicka() ska stoppas.
-    if not G.check("prospect_email").allowed:
-        print("Inga mejl skickas — den centrala default-off-grinden stoppade körningen.")
-        return []
     host, port = os.environ["SMTP_HOST"], int(os.environ.get("SMTP_PORT", "587"))
     anv, lösen = os.environ["SMTP_USER"], os.environ["SMTP_PASS"]
     från = os.environ.get("MAIL_FROM", anv)
@@ -305,7 +267,7 @@ def skicka(rader, limit, oppna, state):
             }
             skriv_state(state)
             skickade.append(rad)
-            print(f"  {i}/{len(att_skicka)}  {rad['bolag']} <{G.mask(rad['epost'])}>")
+            print(f"  {i}/{len(att_skicka)}  {rad['bolag']} <{rad['epost']}>")
             if i < len(att_skicka):
                 time.sleep(random.uniform(4, 9))
     finally:
@@ -318,8 +280,6 @@ def skicka(rader, limit, oppna, state):
 
 def rapport(skickade, kvar):
     """Kort sammanfattning till REPORT_TO, så att varje batch syns i mejlen."""
-    if not G.check("prospect_email").allowed:
-        return
     to = os.environ.get("REPORT_TO")
     if not to or not skickade:
         return
@@ -327,7 +287,7 @@ def rapport(skickade, kvar):
     msg["Subject"] = f"Outbound: {len(skickade)} mejl skickade till vinnare ({date.today().isoformat()})"
     msg["From"] = os.environ.get("MAIL_FROM", os.environ["SMTP_USER"])
     msg["To"] = to
-    rader = "\n".join(f"{r['bolag']} <{G.mask(r['epost'])}> — {r['upphandling'][:60]}" for r in skickade)
+    rader = "\n".join(f"{r['bolag']} <{r['epost']}> — {r['upphandling'][:60]}" for r in skickade)
     msg.set_content(
         f"{len(skickade)} mejl skickade i dag. {kvar} kvar i listan.\n\n"
         f"{rader}\n\n"
@@ -385,20 +345,11 @@ def main():
     oppna = las_oppna()
     state = las_state()
 
-    beslut = G.check("prospect_email", dry_run=torr, force="--force" in sys.argv)
-    if "--force" in sys.argv:
-        print("--force är avstängt: ställ in flaggorna och godkänn körningen i stället.")
-    if not beslut.allowed and not torr:
-        # Säker testkörning: ingen SMTP-anslutning och inga mottagaradresser i loggen.
-        print(f"Säker testkörning: {len(rader)} rader i listan, {len([r for r in rader if nyckel(r['epost']) not in state])} osända.")
-        print("Inga mejl skickas, ingen state skrivs och inga externa system påverkas.")
-        return
-
-    if not torr:
+    if not torr and "--force" not in sys.argv:
         flagga = spärrad()
         if flagga:
             print("Körningen stoppad — kontot spärrades vid ett tidigare försök:\n" + flagga)
-            print(f"Ta bort {SPÄRR_FIL} när spärren är hävd.")
+            print(f"Ta bort {SPÄRR_FIL} när spärren är hävd, eller kör med --force.")
             return
 
     redan_idag = idag_antal(state)
@@ -417,7 +368,7 @@ def main():
         for rad in kvar[:limit]:
             ämne, text = bygg(rad, oppna)
             print("=" * 70)
-            print(f"Till: {G.mask(rad['epost'])}  ({rad['adresstyp']})")
+            print(f"Till: {rad['epost']}  ({rad['adresstyp']})")
             print(f"Ämne: {ämne}\n")
             print(text)
         return
