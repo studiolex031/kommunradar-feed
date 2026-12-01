@@ -209,7 +209,7 @@ def bygg(rad, oppna):
 
     stycken += [
         f"Vill ni ha nästa liknande affär i mejlen i stället? Det tar en minut att svara ja, "
-        f"och ni får sju dagar gratis utan kort. Sedan 490 kr i månaden i grundarpris: {SIDA}",
+        f"och ni f�r sju dagar gratis. Kort anges i kassan, men f�rsta dragningen sker efter provet. Sedan 490 kr i m�naden i grundarpris: {SIDA}",
     ]
     if (ps := black_week()):
         stycken.append(ps)
@@ -338,6 +338,9 @@ def main():
             print(f"{nya} nya leads tillagda i {os.path.basename(path)}.")
     with open(path, encoding="utf-8-sig") as f:
         rader = list(csv.DictReader(f))
+    if "--only-generic" in sys.argv:
+        rader = [r for r in rader if (r.get("adresstyp") or "").strip().lower() == "generisk"]
+        print(f"--only-generic: {len(rader)} generiska adresser kvar.")
 
     oppna = las_oppna()
     state = las_state()
