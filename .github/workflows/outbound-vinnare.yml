@@ -5,9 +5,13 @@ name: outbound-vinnare
 # En batch per vardag, inte hela listan på en gång: en brevlåda som skickar
 # hundratals kalla mejl i en burst blir blockerad. Det hände 2026-11-18 —
 # Simply.com spärrade kontot efter 149 mejl på två timmar, och deras policy
-# förbjuder uttryckligen cold mailing på smtp.simply.com. Workflowen är därför
-# AVSTÄNGD tills SMTP flyttats till en transaktionell leverantör (Brevo, 0 kr).
-# Se kommunradar/outbound/vinnar-leads.md.
+# förbjuder uttryckligen cold mailing på smtp.simply.com.
+#
+# DEFAULT-OFF: jobbet körs bara om tre separata repository variables är true:
+# OUTBOUND_ENABLED, OUTBOUND_PROSPECT_EMAILS_ENABLED och OUTBOUND_APPROVED.
+# Saknas någon (även vid workflow_dispatch) händer ingenting. Skriptet har
+# dessutom en egen grind (scripts/outbound_guard.py) som stoppar direktkörning.
+# Se kommunradar/outbound/vinnar-leads.md och docs/OUTBOUND_SAFETY.md.
 on:
   schedule: [{cron: "0 6 * * 1-5"}]   # vardagar 07:00 svensk tid
   workflow_dispatch:
@@ -18,22 +22,34 @@ on:
       days:
         description: "Lookback i dagar (fler = större lista)"
         default: "7"
+      only_generic:
+        description: "Skicka endast till generiska adresser (info@, kontakt@, anbud@, ...)"
+        type: boolean
+        default: false
 permissions: {contents: write}
 concurrency: {group: outbound-vinnare, cancel-in-progress: false}
 jobs:
   skicka:
+    if: ${{ vars.OUTBOUND_ENABLED == 'true' && vars.OUTBOUND_PROSPECT_EMAILS_ENABLED == 'true' && vars.OUTBOUND_APPROVED == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Skicka nästa batch
-        run: python scripts/outbound_send.py --fresh --limit "$LIMIT" --days "$DAYS" --report
+        run: |
+          ARGS="--fresh --limit $LIMIT --days $DAYS --report"
+          if [ "${ONLY_GENERIC}" = "true" ]; then ARGS="$ARGS --only-generic"; fi
+          python scripts/outbound_send.py $ARGS
         env:
           LIMIT: ${{ inputs.limit || '20' }}
           DAYS: ${{ inputs.days || '7' }}
+          ONLY_GENERIC: ${{ inputs.only_generic || 'false' }}
           OUTBOUND_MAX_DAG: "20"
           OUTBOUND_MAX_TIMME: "30"
+          OUTBOUND_ENABLED: ${{ vars.OUTBOUND_ENABLED }}
+          OUTBOUND_PROSPECT_EMAILS_ENABLED: ${{ vars.OUTBOUND_PROSPECT_EMAILS_ENABLED }}
+          OUTBOUND_APPROVED: ${{ vars.OUTBOUND_APPROVED }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
