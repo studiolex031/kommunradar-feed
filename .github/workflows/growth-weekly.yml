@@ -1,0 +1,30 @@
+name: growth-weekly
+# Genererar veckoutkast (exempelupphandlingar) fran leads.json for manuell publicering.
+# Ingen automatisk publicering till sociala medier eller mejl.
+on:
+  schedule:
+    - cron: "0 7 * * 1"  # manad 08:00 svensk vintertid (ungefar), justerbart
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generera veckoutkast
+        run: python scripts/generate_growth_draft.py
+      - name: Commita utkast om det finns andringar
+        run: |
+          git config user.name "growth-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add content/vecko_utkast_*.md
+          git diff --staged --quiet && echo "Inga nya utkast" && exit 0
+          git commit -m "chore: veckoutkast $(date -u +%F)"
+          git pull --rebase origin main || true
+          git push
