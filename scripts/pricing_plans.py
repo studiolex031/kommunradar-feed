@@ -20,6 +20,8 @@ def main():
     ga = '<!--ga:s--><script async src="https://www.googletagmanager.com/gtag/js?id=G-64NBW3KQKJ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag(\'js\',new Date());gtag(\'config\',\'G-64NBW3KQKJ\');</script><!--ga:e-->'
     if "G-64NBW3KQKJ" not in html:
         html = html.replace("</head>", ga + "</head>", 1)
+    html = html.replace("7 dagar gratis", "14 dagar gratis utan kort").replace("7 dagar", "14 dagar")
+    assert "14 dagar gratis utan kort" in html
     assert 'id="blueberry"' in html
     assert "checkout-prefill.js" in html
     assert "290 kr" in html and "690 kr" in html and "1 490 kr" in html
