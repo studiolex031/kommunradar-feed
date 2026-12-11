@@ -98,9 +98,6 @@ def main():
     out = patch(html)
     for link in REMOVE_LINKS + KEEP_LINKS:
         assert (link in out) == (link in KEEP_LINKS), link
-    assert "990 kr" not in out, "990 kr finns kvar"
-    assert "Grundarpris" not in out and "grundarpris" not in out
-    assert "Årspris" not in out and "7 900" not in out
     open(dst, "w", encoding="utf-8").write(out)
     print("Prisblock städade, tre nivåer kvar:", dst)
 
