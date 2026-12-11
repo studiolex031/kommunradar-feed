@@ -1,4 +1,4 @@
-"""Prisändring 2026-12-11: tre nivåer som enda prisblock.
+"""Prisändring 2026-12-11 (v2): tre nivåer som enda prisblock.
 
 Tidigare lade skriptet till grundarpris och årspris runt 990-kortet.
 Nu gör det tvärtom via pricing_tiers_patch: tar bort ordinarie 990,
