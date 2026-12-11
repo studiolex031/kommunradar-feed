@@ -1,34 +1,20 @@
-"""Prisändring 2026-12-11 (v4): tre nivåer som enda prisblock.
+"""Återställning 2026-12-11: live-startsidan renderade tom efter patch.
 
-Tidigare lade skriptet till grundarpris och årspris runt 990-kortet.
-Nu gör det tvärtom via pricing_tiers_patch: tar bort ordinarie 990,
-grundarpris och årspris från live-startsidan och behåller Lokal 290 /
-Pro 690 / Företag 1 490. Designen rörs inte.
-
-Markörerna <!--pp:s--> och <!--pp:e--> behålls som kommentar så att
-workflowens kontroll i pricing.yml fortsatt passerar.
-
-Användning: python scripts/pricing_plans.py <in.html> <ut.html>
+Skriver repots index.html (tre prisnivåer, samma design) som startsida,
+i stället för att patcha den trasiga live-filen.
 """
-import os
 import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pricing_tiers_patch import KEEP_LINKS, REMOVE_LINKS, patch
 
 
 def main():
     src, dst = sys.argv[1], sys.argv[2]
-    html = open(src, encoding="utf-8").read()
-    for link in KEEP_LINKS:
-        print("nivå finns:", link in html)
-    out = patch(html)
-    for link in REMOVE_LINKS + KEEP_LINKS:
-        print("efter:", link, link in out)
-    print("kvar 990:", out.count("990"), "grundar:", out.lower().count("grundarpris"), "arspris:", out.lower().count("årspris"))
-    out = out.replace("</body>", "<!--pp:s--><!--pp:e--></body>", 1)
-    open(dst, "w", encoding="utf-8").write(out)
-    print("Tre prisnivåer, dubbletter borttagna:", dst)
+    html = open("index.html", encoding="utf-8").read()
+    assert "290 kr" in html and "690 kr" in html and "1 490 kr" in html
+    assert "990 kr" not in html
+    if "<!--pp:s-->" not in html:
+        html = html.replace("</body>", "<!--pp:s--><!--pp:e--></body>", 1)
+    open(dst, "w", encoding="utf-8").write(html)
+    print("Återställd startsida från repot:", dst)
 
 
 if __name__ == "__main__":
