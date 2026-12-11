@@ -17,6 +17,9 @@ def main():
     html = open("index.html", encoding="utf-8").read()
     html = link_app.patch(html)
     html = checkout_prefill_patch.patch(html, "20261211")
+    ga = '<!--ga:s--><script async src="https://www.googletagmanager.com/gtag/js?id=G-64NBW3KQKJ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag(\'js\',new Date());gtag(\'config\',\'G-64NBW3KQKJ\');</script><!--ga:e-->'
+    if "G-64NBW3KQKJ" not in html:
+        html = html.replace("</head>", ga + "</head>", 1)
     assert 'id="blueberry"' in html
     assert "checkout-prefill.js" in html
     assert "290 kr" in html and "690 kr" in html and "1 490 kr" in html
