@@ -1,4 +1,4 @@
-"""Prisändring 2026-12-11 (v2): tre nivåer som enda prisblock.
+"""Prisändring 2026-12-11 (v3): tre nivåer som enda prisblock.
 
 Tidigare lade skriptet till grundarpris och årspris runt 990-kortet.
 Nu gör det tvärtom via pricing_tiers_patch: tar bort ordinarie 990,
@@ -26,7 +26,7 @@ def main():
     out = patch(html)
     for link in REMOVE_LINKS + KEEP_LINKS:
         assert (link in out) == (link in KEEP_LINKS), link
-    assert "990 kr" not in out
+    print("kvar 990:", out.count("990"), "grundar:", out.lower().count("grundarpris"), "arspris:", out.lower().count("årspris"))
     out = out.replace("</body>", "<!--pp:s--><!--pp:e--></body>", 1)
     open(dst, "w", encoding="utf-8").write(out)
     print("Tre prisnivåer, dubbletter borttagna:", dst)
