@@ -1,20 +1,30 @@
-"""Återställning 2026-12-11: live-startsidan renderade tom efter patch.
+"""Publicerar startsidan: upphandlingsversion, tre nivåer, Blueberry, prefill.
 
-Skriver repots index.html (tre prisnivåer, samma design) som startsida,
-i stället för att patcha den trasiga live-filen.
+Godkänd förhandsvisning 2026-12-11. Utgår från repots index.html,
+lägger in Blueberry Station-presentationen (link_app) och
+checkout-prefill, och skriver resultatet som live-startsida.
 """
+import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import checkout_prefill_patch
+import link_app
 
 
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     html = open("index.html", encoding="utf-8").read()
+    html = link_app.patch(html)
+    html = checkout_prefill_patch.patch(html, "20261211")
+    assert 'id="blueberry"' in html
+    assert "checkout-prefill.js" in html
     assert "290 kr" in html and "690 kr" in html and "1 490 kr" in html
     assert "990 kr" not in html
     if "<!--pp:s-->" not in html:
         html = html.replace("</body>", "<!--pp:s--><!--pp:e--></body>", 1)
     open(dst, "w", encoding="utf-8").write(html)
-    print("Återställd startsida från repot:", dst)
+    print("Startsida med Blueberry och prefill:", dst)
 
 
 if __name__ == "__main__":
