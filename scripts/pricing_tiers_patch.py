@@ -73,6 +73,19 @@ def patch(html):
     ]
     for old, new in replacements:
         html = html.replace(old, new)
+    # Ta bort kvarvarande block som nämner de gamla priserna
+    for needle in ("Grundarpris", "grundarpris", "Årspris", "990 kr", "7 900"):
+        while needle in html:
+            pos = html.find(needle)
+            removed = False
+            for a, b in div_spans(html):
+                if a <= pos < b and not any(k in html[a:b] for k in KEEP_LINKS):
+                    html = html[:a] + html[b:]
+                    removed = True
+                    break
+            if not removed:
+                html = html.replace(needle, "", 1)
+    html = html.replace("990 kr/mån", "från 290 kr/mån").replace("990 kr", "från 290 kr")
     return html
 
 
