@@ -35,7 +35,7 @@ Kommunradar hittar upphandlingarna som matchar din bransch och ditt län. Bluebe
 
 15 sekunder inifrån appen.
 
-7 dagar gratis, ingen bindningstid.""",
+14 dagar gratis utan kort, ingen bindningstid.""",
         "x": """Underlaget tar en eftermiddag. Deadline är på fredag.
 
 Blueberry Station läser underlaget och pekar ut kraven, bilagorna och sista anbudsdagen.
@@ -52,7 +52,7 @@ Blueberry Station går igenom underlaget och pekar ut just det: kraven, bilagorn
 
 15 sekunder inifrån appen.
 
-7 dagar gratis, ingen bindningstid.""",
+14 dagar gratis utan kort, ingen bindningstid.""",
         "x": """Det som fäller ett anbud är sällan priset.
 
 Det är bilagan ingen läste och kravet på sidan 34.
@@ -69,7 +69,7 @@ Kommunradar mejlar de nya upphandlingarna varje morgon, filtrerade på din brans
 
 15 sekunder inifrån appen.
 
-7 dagar gratis, ingen bindningstid.""",
+14 dagar gratis utan kort, ingen bindningstid.""",
         "x": """Fler dagar att skriva anbudet får du inte av att jobba snabbare — utan av att se affären tidigt.
 
 Nya upphandlingar i mejlen varje morgon, underlaget läst samma dag.
@@ -86,7 +86,7 @@ Blueberry Station läser först och säger vad som gäller: kraven, bilagorna, d
 
 15 sekunder inifrån appen.
 
-7 dagar gratis, ingen bindningstid.""",
+14 dagar gratis utan kort, ingen bindningstid.""",
         "x": """80 sidor för att komma fram till att du inte kan lämna anbud.
 
 Blueberry Station läser först och säger vad som gäller. Du läser bara det som avgör.

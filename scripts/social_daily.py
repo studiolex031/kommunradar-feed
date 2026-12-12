@@ -94,7 +94,7 @@ def linkedin_post(pick_, today):
     lines.append("")
     lines.append("Hälften av Sveriges upphandlingar i TED får 3 anbud eller färre. Fältet är ofta tomt — det är din chans.")
     lines.append("")
-    lines.append("Kommunradar mejlar de som matchar din bransch och ditt län varje morgon, med köpare, värde och sista anbudsdag. 7 dagar gratis, ingen bindningstid.")
+    lines.append("Kommunradar mejlar de som matchar din bransch och ditt län varje morgon, med köpare, värde och sista anbudsdag. 14 dagar gratis utan kort, ingen bindningstid.")
     lines.append("")
     lines.append("Länk i kommentarerna ")
     lines.append("")
@@ -115,7 +115,7 @@ def facebook_post(pick_, today):
         lines.append(f" {l['title'][:80]}")
         lines.append(f"   {l['buyer']}{(' · ' + mkr(l.get('value_sek'))) if l.get('value_sek') else ''}")
     lines.append("")
-    lines.append("Få dem i mejlen varje morgon: kommunradar.online — 7 dagar gratis.")
+    lines.append("Få dem i mejlen varje morgon: kommunradar.online — 14 dagar gratis utan kort.")
     return "\n".join(lines)
 
 

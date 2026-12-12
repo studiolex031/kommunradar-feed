@@ -22,7 +22,7 @@ YT_TEXT = f"""Kommunradar hittar affären. Blueberry Station hjälper dig vinna 
 Varje morgon: nya offentliga upphandlingar för din bransch och ditt län.
 Öppna en — appen har redan läst underlaget och pekar ut krav, bilagor och sista anbudsdag.
 
-Prova 7 dagar gratis: {LANK.format(kalla='youtube')}
+Prova 14 dagar gratis utan kort: {LANK.format(kalla='youtube')}
 Gratis veckobrev, inget kort: {GRATIS}
 
 0:00 Upphandlingar för din bransch och ditt län
@@ -43,7 +43,7 @@ Kommunradar hittar upphandlingarna som matchar din bransch och ditt län. Bluebe
 
 15 sekunder inifrån appen. Länk i första kommentaren.
 
-7 dagar gratis, ingen bindningstid.
+14 dagar gratis utan kort, ingen bindningstid.
 
 #upphandling #offentligsektor #småföretag"""
 
