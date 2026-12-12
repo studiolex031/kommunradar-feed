@@ -214,7 +214,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0 40px;colo
 """
 HIDE_EXPIRED = ("<script>document.querySelectorAll('[data-deadline]').forEach(function(r){"
                 "if(new Date(r.dataset.deadline+'T23:59:59')<new Date())r.remove()})</script>")
-OFFER = "7 dagar gratis (kort krävs, inget dras förrän dag 8). Sedan 990 kr/mån, ingen moms, ingen bindningstid."
+OFFER = "14 dagar gratis utan kort. Sedan från 290 kr/mån, ingen bindningstid."
 
 
 def page(path, title, desc, crumbs, body, dataset=None):
@@ -239,7 +239,7 @@ def page(path, title, desc, crumbs, body, dataset=None):
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/atlas.css">
 <script type="application/ld+json">{ld_json}</script></head>
-<body><div class="w"><header><a class="logo" href="/"><span class="radar"></span>KOMMUNRADAR</a><a class="btn" href="/#pris">Prova 7 dagar gratis</a></header>
+<body><div class="w"><header><a class="logo" href="/"><span class="radar"></span>KOMMUNRADAR</a><a class="btn" href="/#pris">Prova 14 dagar gratis utan kort</a></header>
 <nav class="crumbs" aria-label="Brödsmulor">{crumb_html}</nav>
 <main>{body}
 <aside class="cta"><h2>Få nya upphandlingar i mejlen varje morgon</h2><p>Kommunradar matchar nya upphandlingar över EU:s tröskelvärden mot dina bevakningsord och ditt län. {OFFER}</p><a class="btn" href="/">Se hur det fungerar</a></aside>

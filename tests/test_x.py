@@ -32,7 +32,7 @@ class XDailyTest(unittest.TestCase):
         long = [lead(i, "Skåne", "Bygg & anläggning", title="Mycket lång titel " * 8) for i in range(6)]
         text = xd.compose(xd.pick(long, date.fromordinal(738000)), "https://kommunradar.online/?utm_source=x")
         self.assertLessEqual(xd.tweet_length(text), 280)
-        self.assertIn("7 dagar gratis", text)
+        self.assertIn("14 dagar gratis utan kort", text)
         self.assertIn("6 nya offentliga upphandlingar i Skåne publicerades 5 nov", text)
 
     def test_tweet_length_weights_like_x(self):

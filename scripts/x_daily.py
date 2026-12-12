@@ -19,7 +19,7 @@ from email.message import EmailMessage
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MONTHS = ["jan", "feb", "mars", "april", "maj", "juni", "juli", "aug", "sep", "okt", "nov", "dec"]
 LIMIT, URL_LEN = 280, 23  # X räknar varje länk som 23 tecken
-CTA = "Få nya upphandlingar i inkorgen varje morgon. 7 dagar gratis, ingen bindningstid."
+CTA = "Få nya upphandlingar i inkorgen varje morgon. 14 dagar gratis utan kort, ingen bindningstid."
 
 
 def kort_datum(iso):
@@ -84,9 +84,9 @@ def compose(p, url):
 def ad_copy(p):
     """Tre annonstexter för att marknadsföra dagens inlägg."""
     plats = p["focus"] if p["kind"] == "lan" else p["focus"].lower()
-    return [f"{p['total']} nya offentliga upphandlingar på en dag. Missar du dem i {plats}? Kommunradar mejlar dig varje morgon. 7 dagar gratis.",
-            f"Sluta leta i upphandlingsportaler. Välj bevakningsord och län, få nya upphandlingar i inkorgen. 990 kr/mån, ingen bindningstid.",
-            f"Färre anbud per upphandling betyder bättre chans för den som hittar dem i tid. Testa Kommunradar 7 dagar gratis."]
+    return [f"{p['total']} nya offentliga upphandlingar på en dag. Missar du dem i {plats}? Kommunradar mejlar dig varje morgon. 14 dagar gratis utan kort.",
+            f"Sluta leta i upphandlingsportaler. Välj bevakningsord och län, få nya upphandlingar i inkorgen. från 290 kr/mån, 14 dagar gratis utan kort, ingen bindningstid.",
+            f"Färre anbud per upphandling betyder bättre chans för den som hittar dem i tid. Testa Kommunradar 14 dagar gratis utan kort."]
 
 
 def card_html(p, w, h):
@@ -121,7 +121,7 @@ li span{{color:var(--mut);font-size:{21 if sq else 19}px}}
 <h1><span class="num">{p['n']}</span> nya upphandlingar</h1>
 <div class="sub">{'i ' + html.escape(p['focus']) if p['kind'] == 'lan' else 'inom ' + html.escape(p['focus'].lower())} · publicerade {kort_datum(p['day'])}</div>
 <ul>{rows}</ul>
-<div class="foot"><span>kommunradar.online</span><span class="y">7 dagar gratis</span></div>
+<div class="foot"><span>kommunradar.online</span><span class="y">14 dagar gratis utan kort</span></div>
 </body></html>"""
 
 

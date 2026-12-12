@@ -3,7 +3,7 @@
 // company: era riktiga uppgifter — visas i sidfoten, villkoren och integritetspolicyn (krävs av Stripe).
 window.KOMMUNRADAR = {
   paymentLink: 'https://buy.stripe.com/00weVc9o4gnh0MB8msg7e02',
-  trialDays: 7,  // samma antal provdagar som betallänken har (Stripe-uppsättningen skriver ut båda)
+  trialDays: 14,  // samma antal provdagar som betallänken har (Stripe-uppsättningen skriver ut båda)
   checkoutApiEnabled: false,  // aktiveras först när serverfunktionen är driftsatt och verifierad
   checkoutApiUrl: '/api/create-checkout-session',
   founderLink: 'https://buy.stripe.com/7sYeVcbwc5ID9j7fOUg7e03',  // grundarpris 490 kr/mån, 7 dagar innan första dragningen, 20 platser

@@ -64,7 +64,7 @@ def main():
             out_lines.append("- " + reg + ": " + str(cnt))
         out_lines.append("")
     out_lines.append("## CTA")
-    out_lines.append("- \"Testa 7 dagar (kort i kassan, inget dragning under provet): https://kommunradar.online/?utm_source=linkedin&utm_medium=social&utm_campaign=veckoexempel\"")
+    out_lines.append("- \"Testa 14 dagar gratis utan kort: https://kommunradar.online/?utm_source=linkedin&utm_medium=social&utm_campaign=veckoexempel\"")
     out_lines.append("- \"Gratis veckobrev: https://kommunradar.online/#pris\"")
     out_lines.append("")
     out_lines.append("---")
