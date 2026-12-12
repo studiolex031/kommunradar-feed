@@ -34,6 +34,32 @@ class AtlasTest(unittest.TestCase):
         self.assertEqual(build.winner_label([]), "–")
 
 
+class OfferTest(unittest.TestCase):
+    """Erbjudandetexten på Atlas-sidorna: 14 dagar gratis utan kort, från 290.
+
+    2026-12-12 visade live-sidorna fortfarande "7 dagar gratis (kort krävs)
+    ... 990 kr/mån" efter att mallen rättats, eftersom regenereringen bara
+    körs efter daily-körningen. Testet låser texten i generatorn; live
+    uppdateras vid nästa atlas-körning (dagligen efter daily, eller manuellt
+    via workflow_dispatch på anbudsatlas).
+    """
+
+    def test_offer_ar_14_dagar_utan_kort_fran_290(self):
+        self.assertIn("14 dagar gratis utan kort", build.OFFER)
+        self.assertIn("från 290 kr/mån", build.OFFER)
+        self.assertNotIn("7 dagar", build.OFFER)
+        self.assertNotIn("990", build.OFFER)
+
+    def test_headerknapp_ar_14_dagar(self):
+        src = (Path(build.__file__).read_text())
+        self.assertIn("Prova 14 dagar gratis utan kort", src)
+        self.assertNotIn("Prova 7 dagar", src)
+
+    def test_strukturerad_data_pris_290(self):
+        offers = [x["offers"] for x in patch_home.LD if "offers" in x]
+        self.assertEqual([o["price"] for o in offers], ["290"])
+
+
 class RobotsTest(unittest.TestCase):
     CURRENT = ("User-agent: *\nAllow: /\nSitemap: https://kommunradar.online/sitemap.xml\n"
                "Sitemap: https://kommunradar.online/sitemap-atlas-1.xml\n")
