@@ -21,7 +21,7 @@ LD = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Kommunrada
       {"@context": "https://schema.org", "@type": "Service", "name": "Kommunradar",
        "serviceType": "Bevakning av offentliga upphandlingar", "areaServed": "SE", "url": f"{SITE}/",
        "provider": {"@type": "Organization", "name": "Kommunradar", "url": f"{SITE}/"},
-       "offers": {"@type": "Offer", "price": "990", "priceCurrency": "SEK", "url": f"{SITE}/"}}]
+       "offers": {"@type": "Offer", "price": "290", "priceCurrency": "SEK", "url": f"{SITE}/"}}]
 
 
 def get(path):
