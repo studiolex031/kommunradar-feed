@@ -345,6 +345,10 @@ def main():
         shutil.rmtree(DIST)
     (DIST / BASE.lstrip("/")).mkdir(parents=True)
     (DIST / BASE.lstrip("/") / "atlas.css").write_text(CSS)
+    kalk = DIST / BASE.lstrip("/") / "troskelkalkylator"
+    kalk.mkdir(parents=True, exist_ok=True)
+    (kalk / "index.html").write_text((ROOT / "static" / "troskelkalkylator.html").read_text())
+    PAGES.append(f"{BASE}/troskelkalkylator")
     nat = stats(awards)
 
     by_lan, by_cat, by_buyer, by_combo = (collections.defaultdict(list) for _ in range(4))
