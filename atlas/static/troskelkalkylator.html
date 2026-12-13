@@ -1,0 +1,82 @@
+<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tröskelkalkylator 2026–2027: direktupphandling eller TED? | Anbudsatlasen</title>
+<meta name="description" content="Räkna direkt: ligger kontraktsvärdet under direktupphandlingsgränsen 700 000 kr, mellan gränserna eller över EU-tröskeln för TED? Varu- och tjänstekontrakt, tröskelvärden 2026–2027.">
+<link rel="canonical" href="https://kommunradar.online/upphandlingar/troskelkalkylator/">
+<meta property="og:title" content="Tröskelkalkylator: direktupphandling eller TED?">
+<meta property="og:description" content="Välj upphandlaretyp och kontraktsvärde – få besked direkt. Gäller varu- och tjänstekontrakt 2026–2027.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vad är direktupphandlingsgränsen 2026?","acceptedAnswer":{"@type":"Answer","text":"700 000 kr exklusive moms för varor och tjänster enligt LOU. Under gränsen får direktupphandling användas utan krav på annonsering."}},{"@type":"Question","name":"Vad är EU-tröskelvärdet för varor och tjänster 2026–2027?","acceptedAnswer":{"@type":"Answer","text":"1 589 140 kr för centrala upphandlande myndigheter och 2 451 816 kr för kommuner, regioner och övriga upphandlare, enligt tillkännagivande (2026:245)."}},{"@type":"Question","name":"När annonseras en upphandling i TED?","acceptedAnswer":{"@type":"Answer","text":"När kontraktsvärdet når eller överstiger EU-tröskelvärdet gäller de direktivstyrda reglerna och upphandlingen annonseras i TED."}}]}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Inter Tight',Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#123a6b,transparent),radial-gradient(700px 400px at 0 20%,#0b2a4d,transparent),#050b16;color:#eef4ff;line-height:1.55}
+.wrap{max-width:980px;margin:auto;padding:28px 20px 70px}nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px}.logo{font-weight:900;font-size:22px}.logo span{color:#22d3ee}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.02;letter-spacing:-.03em;margin:10px 0 16px;background:linear-gradient(92deg,#fbbf24,#fb7185 55%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#b9cbe4;font-size:19px;max-width:720px}.card{background:rgba(17,32,54,.72);border:1px solid rgba(148,190,255,.22);border-radius:24px;padding:26px;margin:26px 0;backdrop-filter:blur(8px)}
+label{font-weight:800;display:block;margin:18px 0 8px}select,input{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(148,190,255,.35);background:#081426;color:#fff;font-size:18px}
+input[type=range]{padding:0;accent-color:#fbbf24}.val{font-size:34px;font-weight:900;letter-spacing:-.02em}
+.result{border-radius:20px;padding:22px;margin-top:22px;border:1px solid}.r-under{background:rgba(34,211,238,.10);border-color:#22d3ee}.r-mid{background:rgba(251,191,36,.10);border-color:#fbbf24}.r-over{background:rgba(251,113,133,.12);border-color:#fb7185}
+.result h2{margin:0 0 8px;font-size:28px}.scale{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px}.scale div{border-radius:14px;padding:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:14px;color:#b9cbe4}.scale b{color:#fff;display:block;font-size:16px}.scale .on{outline:2px solid #fbbf24;color:#fff}
+.cta{display:inline-block;background:#fbbf24;color:#111;font-weight:900;padding:16px 24px;border-radius:999px;text-decoration:none;margin:8px 10px 0 0}.ghost{background:transparent;color:#22d3ee;border:1px solid #22d3ee}
+.small{color:#93a9c6;font-size:14px}details{border-top:1px solid rgba(148,190,255,.18);padding:16px 0}summary{font-weight:800;cursor:pointer}
+@media(max-width:640px){.scale{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<nav><div class="logo">Kommun<span>radar</span> · Anbudsatlasen</div><a class="cta ghost" href="https://kommunradar.online/upphandlingar/">Se Anbudsatlasen</a></nav>
+<p style="color:#22d3ee;font-weight:900">TRÖSKELKALKYLATOR · VARU- OCH TJÄNSTEKONTRAKT · 2026–2027</p>
+<h1>Direktupphandling, nationell annonsering – eller TED?</h1>
+<p class="lead">Välj vem som köper och vad kontraktet är värt exklusive moms. Du får direkt besked om värdet ligger under direktupphandlingsgränsen, mellan gränserna eller över EU-tröskeln.</p>
+
+<section class="card" aria-label="Tröskelkalkylator">
+<label for="typ">Upphandlaretyp</label>
+<select id="typ">
+<option value="kommun">Kommun, region eller övrig upphandlare — EU-tröskel 2 451 816 kr</option>
+<option value="central">Central upphandlande myndighet — EU-tröskel 1 589 140 kr</option>
+</select>
+<label for="varde">Kontraktsvärde exklusive moms</label>
+<div class="val" id="valtext">1 000 000 kr</div>
+<input type="range" id="slider" min="50000" max="5000000" step="10000" value="1000000" aria-label="Kontraktsvärde">
+<input type="number" id="varde" min="0" step="1000" value="1000000" aria-label="Kontraktsvärde i kronor">
+<div class="result r-mid" id="result" role="status" aria-live="polite"></div>
+<div class="scale">
+<div id="s-under"><b>Under 700 000 kr</b>Direktupphandling får användas, inget krav på annonsering.</div>
+<div id="s-mid"><b>Mellan gränserna</b>Annonseras nationellt enligt 19 kap. LOU, inte i TED.</div>
+<div id="s-over"><b>På eller över EU-tröskeln</b>Direktivstyrt förfarande, annonseras i TED.</div>
+</div>
+<p class="small">Gäller varu- och tjänstekontrakt enligt LOU. Byggentreprenader och sociala/särskilda tjänster (bilaga 2) har andra tröskelvärden. Värdet ska avse hela kontraktet inklusive optioner och förlängningar. Kalkylatorn är vägledning, inte juridisk rådgivning.</p>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Vill du se affärerna innan konkurrenterna?</h2>
+<p>Kommunradar bevakar upphandlingar över EU:s tröskelvärden från TED, filtrerade på din bransch och ditt län, i inkorgen varje morgon.</p>
+<a class="cta" href="https://kommunradar.online/?utm_source=anbudsatlasen&utm_medium=troskelkalkylator&utm_campaign=provperiod">Starta 14 dagar gratis utan kort, från 290 kr/mån</a>
+<a class="cta ghost" href="https://kommunradar.online/veckobrev.html?utm_source=anbudsatlasen&utm_medium=troskelkalkylator&utm_campaign=veckobrev">Få veckobrevet gratis</a>
+<p class="small">Veckobrevet skickas via Brevo till listan Kommunradar demo. Avregistrera när du vill.</p>
+</section>
+
+<section class="card"><h2 style="margin-top:0">Vanliga frågor</h2>
+<details><summary>Vad är direktupphandlingsgränsen 2026?</summary><p>700 000 kr exklusive moms för varor och tjänster enligt LOU (19 a kap. 2 §). Under gränsen får direktupphandling användas utan krav på annonsering, men grundprinciperna gäller och direktupphandlingar över 100 000 kr ska dokumenteras.</p></details>
+<details><summary>Vad är EU-tröskelvärdet för varor och tjänster 2026–2027?</summary><p>1 589 140 kr för centrala upphandlande myndigheter och 2 451 816 kr för kommuner, regioner och övriga upphandlare, enligt tillkännagivande (2026:245) om tröskelvärden vid offentlig upphandling.</p></details>
+<details><summary>Vad händer mellan direktgränsen och EU-tröskeln?</summary><p>Då gäller de nationella reglerna i 19 kap. LOU: upphandlingen ska annonseras i en registrerad annonsdatabas, men den publiceras inte i TED. Kommunradar bevakar upphandlingar över EU-trösklarna, så affärer under tröskeln syns inte där.</p></details>
+<details><summary>När annonseras en upphandling i TED?</summary><p>När kontraktsvärdet når eller överstiger EU-tröskelvärdet gäller de direktivstyrda reglerna och upphandlingen annonseras i TED. Det är de affärerna Anbudsatlasen och Kommunradar bevakar.</p></details>
+</section>
+<p class="small">Källa: Tillkännagivande (2026:245) om tröskelvärden vid offentlig upphandling, tröskelvärden för åren 2026–2027. Kommunradar är inte en myndighet.</p>
+</div>
+<script>
+const EU={central:1589140,kommun:2451816},DIR=700000;
+const fmt=n=>n.toLocaleString('sv-SE')+' kr';
+function calc(typ,v){const eu=EU[typ];if(v<DIR)return'under';if(v<eu)return'mid';return'over';}
+function render(){
+ const typ=document.getElementById('typ').value;
+ let v=Math.max(0,+document.getElementById('varde').value||0);
+ document.getElementById('valtext').textContent=fmt(v);
+ const r=calc(typ,v),eu=EU[typ],box=document.getElementById('result');
+ const who=typ==='central'?'en central upphandlande myndighet':'en kommun, region eller övrig upphandlare';
+ const txt={
+  under:['Under direktupphandlingsgränsen','<b>'+fmt(v)+'</b> hos '+who+' ligger under 700 000 kr. Direktupphandling får användas utan krav på annonsering. Affären syns alltså oftast inte offentligt i förväg – relationer och ramavtal avgör.'],
+  mid:['Mellan gränserna – nationell annonsering','<b>'+fmt(v)+'</b> hos '+who+' ligger över direktgränsen 700 000 kr men under EU-tröskeln '+fmt(eu)+'. Upphandlingen ska annonseras nationellt enligt 19 kap. LOU, men publiceras inte i TED.'],
+  over:['Över EU-tröskeln – TED','<b>'+fmt(v)+'</b> hos '+who+' når eller överstiger EU-tröskeln '+fmt(eu)+'. Direktivstyrt förfarande gäller och upphandlingen annonseras i TED – det är här Kommunradar bevakar åt dig.']}[r];
+ box.className='result r-'+r;box.innerHTML='<h2>'+txt[0]+'</h2><p>'+txt[1]+'</p>';
+ ['under','mid','over'].forEach(k=>document.getElementById('s-'+k).classList.toggle('on',k===r));
+}
+document.getElementById('typ').addEventListener('change',render);
+document.getElementById('slider').addEventListener('input',e=>{document.getElementById('varde').value=e.target.value;render();});
+document.getElementById('varde').addEventListener('input',e=>{document.getElementById('slider').value=Math.min(5000000,e.target.value||0);render();});
+render();
+</script></body></html>
