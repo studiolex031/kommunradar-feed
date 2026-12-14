@@ -24,6 +24,8 @@ def format_mentions(resp):
 
 
 def main():
+    print("AVSLUTAD 2026-12-14: X är bannad/avslutad kanal — kontrollerar/mejlar inget.")
+    return
     """Hämtar nya omnämnanden sedan förra körningen och mejlar dem till REPORT_TO."""
     keys = x_keys()
     if not keys:
