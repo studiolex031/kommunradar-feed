@@ -7,7 +7,9 @@ Innehållet kommer ur leads.json (TED-data). Postar INGET automatiskt — Linked
 manuell publicering (eller LinkedIn API-nycklar i framtiden). Utkasten är klara att
 kopiera och klistra in, med hashtags och CTA.
 
-X hanteras av x_daily.py (postar automatiskt). Detta script fyller gapet för LinkedIn.
+X är en avslutad kanal (kontot är bannat, beslut 2026-12-14) och hanteras inte.
+PAUSAD 2026-12-14: utkastmejlen krockade med godkända publiceringspaket
+(dubbelpostningsrisk), så main() mejlar/postar inget. Endast --dry-run lokalt.
 """
 import json, os, sys, time, urllib.request
 from collections import Counter
@@ -145,6 +147,10 @@ def try_linkedin_post(text):
 
 def main():
     dry = "--dry-run" in sys.argv
+    if not dry:
+        print("PAUSAD 2026-12-14: inga utkastmejl/postningar — godkända paket "
+              "styr publiceringen. X är avslutad kanal (bannad).")
+        return
     leads = load_leads()
     today = date.today()
     p = pick(leads, today)
@@ -172,7 +178,7 @@ def main():
     msg["Subject"] = f"Kommunradar sociala medier {today.isoformat()} — LinkedIn + Facebook utkast"
     msg["From"] = os.environ.get("MAIL_FROM", os.environ["SMTP_USER"]); msg["To"] = to
     body = ("UTKAST FÖR MANUELL PUBLICERING (kopiera och klistra in)\n"
-            "X postas automatiskt av x_daily.py.\n\n"
+            "X är avslutad kanal (bannad) — posta inget där.\n\n"
             "========== LINKEDIN ==========\n" + li + "\n\n"
             "========== FACEBOOK / INSTAGRAM ==========\n" + fb + "\n")
     msg.set_content(body)

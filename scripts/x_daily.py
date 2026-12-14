@@ -1,4 +1,6 @@
-"""Dagligt X-inlägg för Kommunradar: gårdagens nya upphandlingar i ett län eller en bransch, med en bild i sajtens stil.
+"""AVSLUTAD 2026-12-14: X-kontot är bannat, kanalen används inte. main() gör inget.
+
+Dagligt X-inlägg för Kommunradar: gårdagens nya upphandlingar i ett län eller en bransch, med en bild i sajtens stil.
 
     python scripts/x_daily.py --dry-run     # bygger text + bilder i x-out/, postar och mejlar inget
     python scripts/x_daily.py               # postar på X (om X_*-nycklarna finns) och mejlar annonsmaterial till REPORT_TO
@@ -304,6 +306,8 @@ def mail(subject, text, attachments):
 
 
 def main():
+    print("AVSLUTAD 2026-12-14: X är bannad/avslutad kanal — postar och mejlar inget.")
+    return
     """Bygger dagens inlägg, postar det och mejlar annonsmaterialet."""
     dry = "--dry-run" in sys.argv
     leads = json.load(open(os.path.join(ROOT, "leads.json"), encoding="utf-8"))["leads"]
