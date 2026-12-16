@@ -21,6 +21,21 @@
 <div class="wstats"><div><b>23 %</b><span>ett anbud</span></div><div><b>3</b><span>median anbud</span></div><div><b>239</b><span>avtal löper ut*</span></div></div>
 <a class="wcta" id="cta" href="https://kommunradar.online/upphandlingar/?utm_source=widget&amp;utm_medium=embed&amp;utm_campaign=partner">Se affärerna gratis →</a>
 <p class="src">Nationella siffror. Källa: Anbudsatlasen (TED, över EU-trösklar), verifierad 2026-12-14. *Inom 2 år, urval 809 av 26 707. 14 dagar gratis utan kort, från 290 kr/mån.</p>
+<!--veckolista-cta:s-->
+<div style="margin-top:12px;border-top:1px solid rgba(245,197,24,.5);padding-top:10px">
+<b>Upphandlingssignaler i Halland + NV Skåne</b>
+<p style="margin:6px 0">Gratis veckolista torsdagar. Signaler, inte komplett bevakning. Ingen spam, avregistrera när som helst.</p>
+<form method="POST" action="__BREVO_FORM_ACTION__" data-veckolista="widget">
+<label for="vl-widget">E-post</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+<input id="vl-widget" name="EMAIL" type="email" required placeholder="namn@foretag.se" autocomplete="email" style="flex:1 1 160px;padding:11px 14px;border-radius:999px;border:1px solid #33507c;font-size:15px">
+<button type="submit" style="background:#ffc61a;color:#07182e;font-weight:800;border:0;border-radius:999px;padding:11px 18px;cursor:pointer">Få listan gratis</button></div>
+<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<input type="hidden" name="locale" value="sv">
+<input type="hidden" name="KALLA" id="vlKalla" value="widget">
+<p class="src">Endast e-post, lagras hos Brevo, dubbel opt-in, radering via avregistreringslänk. Partner ser aldrig e-postadresserna.</p>
+</form></div>
+<!--veckolista-cta:e-->
 </div>
 <script>
 var q=new URLSearchParams(location.search);
@@ -29,5 +44,5 @@ var names={halland:'Halland',skane:'Skåne','vastra-gotaland':'Västra Götaland
 if(kommun){document.getElementById('t').textContent='Upphandlingar i '+kommun.charAt(0).toUpperCase()+kommun.slice(1);}
 else if(lan&&names[lan]){document.getElementById('t').textContent='Upphandlingar i '+names[lan];}
 if(tema==='ljus'){var w=document.getElementById('w');w.classList.remove('dark');w.classList.add('light');}
-if(partner){document.getElementById('cta').href='https://kommunradar.online/upphandlingar/?utm_source=widget&utm_medium=embed&utm_campaign='+encodeURIComponent(partner);}
+if(partner){document.getElementById('vlKalla').value='widget:'+partner;document.getElementById('cta').href='https://kommunradar.online/upphandlingar/?utm_source=widget&utm_medium=embed&utm_campaign='+encodeURIComponent(partner);}
 </script></body></html>
