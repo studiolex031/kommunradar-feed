@@ -357,7 +357,7 @@ def main():
     koll.mkdir(parents=True, exist_ok=True)
     (koll / "index.html").write_text((ROOT / "static" / "konkurrenskoll.html").read_text())
     PAGES.append(f"{BASE}/konkurrenskoll")
-    widget = DIST / "widget" / "upphandlingar"
+    widget = DIST / BASE.lstrip("/") / "widget"  # under upphandlingar/: atlas.yml speglar bara den mappen till servern
     widget.mkdir(parents=True, exist_ok=True)
     (widget / "index.html").write_text((ROOT / "static" / "widget-upphandlingar.html").read_text())
     nat = stats(awards)
