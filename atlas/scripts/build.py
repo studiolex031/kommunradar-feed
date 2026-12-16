@@ -349,6 +349,10 @@ def main():
     kalk.mkdir(parents=True, exist_ok=True)
     (kalk / "index.html").write_text((ROOT / "static" / "troskelkalkylator.html").read_text())
     PAGES.append(f"{BASE}/troskelkalkylator")
+    signaler = DIST / BASE.lstrip("/") / "signaler-under-trosklarna"
+    signaler.mkdir(parents=True, exist_ok=True)
+    (signaler / "index.html").write_text((ROOT / "static" / "signaler-under-trosklarna.html").read_text())
+    PAGES.append(f"{BASE}/signaler-under-trosklarna")
     nat = stats(awards)
 
     by_lan, by_cat, by_buyer, by_combo = (collections.defaultdict(list) for _ in range(4))
