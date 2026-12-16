@@ -28,3 +28,26 @@ def test_kalla_per_yta():
     assert 'name="KALLA" value="konkurrenskoll"' in FILES["konkurrenskoll"].read_text()
     w = FILES["widget"].read_text()
     assert 'id="vlKalla" value="widget"' in w and "'widget:'+partner" in w
+
+def test_veckolista_text_exact_och_svensk_locale():
+    # Godkänd förhandsvisning 2026-12-16: gratis veckolista torsdagar,
+    # aldrig provperiodens "varje morgon"/"gratis i 14 dagar" i CTA-blocket.
+    krav = {
+        "pilotsida": ["Gratis veckolista varje torsdag", "bygg/fastighet i Halland + nordvästra Skåne",
+                      "Signaler, inte komplett bevakning", "Ingen spam", "avregistrera när som helst"],
+        "widget": ["Gratis veckolista torsdagar", "Halland + NV Skåne",
+                   "Signaler, inte komplett bevakning", "Ingen spam", "avregistrera när som helst"],
+        "konkurrenskoll": ["Gratis veckolista varje torsdag", "bygg/fastighet i Halland + nordvästra Skåne",
+                           "Signaler, inte komplett bevakning", "Ingen spam", "avregistrera när som helst",
+                           "14 dagar gratis utan kort, från 290 kr/mån"],
+    }
+    for kalla, f in FILES.items():
+        t = f.read_text()
+        block = t.split("<!--veckolista-cta:s-->")[1].split("<!--veckolista-cta:e-->")[0]
+        for fras in krav[kalla]:
+            assert fras in block, (kalla, fras)
+        assert "varje morgon" not in block.lower(), kalla
+        assert "gratis i 14 dagar" not in block.lower(), kalla
+        assert 'name="locale" value="sv"' in block, kalla
+        assert 'name="locale" value="en"' not in t, kalla
+        assert 'lang="sv"' in block, kalla
