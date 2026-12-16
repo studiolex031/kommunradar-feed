@@ -32,7 +32,22 @@ pre{background:#04101f;border:1px solid #1d3f66;border-radius:12px;padding:14px;
 .widget .brand{font-weight:800;letter-spacing:.05em;font-size:.8rem}
 .chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:#173a5e;color:#2fd4e8}
 @media(max-width:640px){table{font-size:.88rem}.widget{max-width:100%}}
-</style></head><body><div class="wrap">
+</style></head><body>
+<!--jul:s-->
+<style>/*jul2026*/
+.kr-julband{background:linear-gradient(90deg,#5c0f16,#8f1d27 30%,#b8860b 50%,#8f1d27 70%,#5c0f16);color:#fff7e0;text-align:center;padding:9px 14px;font-weight:700;letter-spacing:.02em;position:relative;z-index:50;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.kr-julband .kr-star{color:#ffe08a;display:inline-block;animation:kr-tw 2.6s ease-in-out infinite}
+.kr-snow{position:fixed;inset:0;pointer-events:none;z-index:49;overflow:hidden}
+.kr-flake{position:absolute;top:-12px;color:#fff;animation:kr-fall linear infinite;text-shadow:0 0 6px #bfe6ff}
+@keyframes kr-fall{to{transform:translateY(110vh) translateX(4vw) rotate(320deg)}}
+@keyframes kr-tw{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.kr-flake,.kr-julband .kr-star{animation:none!important}}
+</style>
+<div class="kr-julband"><span class="kr-star">✦</span> God jul från Kommunradar — 14 dagar gratis utan kort, från 290 kr/mån. Ingen moms tillkommer. <span class="kr-star">✦</span></div>
+<div class="kr-snow" id="kr-snow" aria-hidden="true"></div>
+<script>(function(){var s=document.getElementById("kr-snow");if(!s||s.dataset.kr)return;s.dataset.kr="1";for(var i=0;i<60;i++){var f=document.createElement("span");f.className="kr-flake";f.textContent=Math.random()<.18?"✦":"•";f.style.left=(Math.random()*100)+"vw";f.style.fontSize=(8+Math.random()*13)+"px";f.style.animationDuration=(7+Math.random()*9)+"s";f.style.animationDelay=(-Math.random()*12)+"s";f.style.opacity=(.3+Math.random()*.6);s.appendChild(f);}})();</script>
+<!--jul:e-->
+<div class="wrap">
 
 <p class="c" style="font-weight:800;letter-spacing:.06em">KOMMUNRADAR · ANBUDSATLASEN · GRATIS VERKTYG</p>
 <h1>Konkurrenskoll: <span class="g">hur hård är konkurrensen om affärerna?</span></h1>
@@ -84,7 +99,7 @@ pre{background:#04101f;border:1px solid #1d3f66;border-radius:12px;padding:14px;
 <table><tr><th>Drag</th><th>Effekt</th></tr>
 <tr><td>Gratis verktyg, inget konto</td><td>Äger sökningen/AI-svaret innan Mercell/Tendium fått ett demo-möte. SEO/AEO: en sida per län×bransch ur Atlas-generatorn, FAQ-schema ”Hur många anbud får en upphandling i [län]?”, svar med 23 %/median 3 och källa.</td></tr>
 <tr><td>Widget hos partners</td><td>Distribution vi inte betalar för; partnern blir beroende av vår data för sitt medlemsinnehåll och byter inte i första taget. Varje widget = logga + länk + UTM.</td></tr>
-<tr><td>Prisankare</td><td>”Från 290 kr/mån, öppet på sajten” mot offertpriser och €125/mån. Verktyget bevisar värdet innan betalväggen.</td></tr>
+<tr><td>Prisankare</td><td>”Från 290 kr/mån, öppet på sajten” mot Mercells publicerade svenska nivåer från 1 060 kr/mån (kontrollerat 2026-12-16) och Tendiums €125/mån. Verktyget bevisar värdet innan betalväggen.</td></tr>
 <tr><td>Tratt</td><td>Verktyg/widget → Atlas → gratis veckobrev (Brevo) → 14 dagar utan kort → betalande → Blueberry-analys.</td></tr></table></section>
 
 <section class="card"><h2>4. Mätning och skydd</h2>
