@@ -144,8 +144,6 @@ def main() -> None:
     print("Startsidan uppdaterad:", dst)
 
 
-if __name__ == "__main__":
-    main()
 
 # --- Juldesign 2026 (godkänd av Alexander 2026-12-16) ---
 # Julband/snö/guld + tre gratisdörrar på startsidan, samma brand som Atlasen.
@@ -239,3 +237,7 @@ def patch_jul(html: str) -> str:
     else:
         sys.exit("Hittade inget prisblock för juldörrarna – inget ändrat.")
     return html
+
+
+if __name__ == "__main__":
+    main()
