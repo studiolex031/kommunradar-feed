@@ -353,6 +353,13 @@ def main():
     signaler.mkdir(parents=True, exist_ok=True)
     (signaler / "index.html").write_text((ROOT / "static" / "signaler-under-trosklarna.html").read_text())
     PAGES.append(f"{BASE}/signaler-under-trosklarna")
+    koll = DIST / BASE.lstrip("/") / "konkurrenskoll"
+    koll.mkdir(parents=True, exist_ok=True)
+    (koll / "index.html").write_text((ROOT / "static" / "konkurrenskoll.html").read_text())
+    PAGES.append(f"{BASE}/konkurrenskoll")
+    widget = DIST / "widget" / "upphandlingar"
+    widget.mkdir(parents=True, exist_ok=True)
+    (widget / "index.html").write_text((ROOT / "static" / "widget-upphandlingar.html").read_text())
     nat = stats(awards)
 
     by_lan, by_cat, by_buyer, by_combo = (collections.defaultdict(list) for _ in range(4))

@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upphandlingar – Kommunradar widget</title>
+<meta name="description" content="Konkurrensbild för offentliga upphandlingar från Anbudsatlasen (TED).">
+<link rel="canonical" href="https://kommunradar.online/widget/upphandlingar/">
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.widget{border-radius:14px;padding:16px;max-width:420px;margin:0 auto}
+.widget.dark{background:#07182e;color:#eaf2fb;border:1px solid #1d3f66}
+.widget.light{background:#fff;color:#14202c;border:1px solid #d5dee7}
+.wstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin:10px 0}
+.wstats b{font-size:1.35rem;display:block}
+.dark .wstats b{color:#ffc61a}.light .wstats b{color:#0b5cad}
+.wcta{display:block;text-align:center;background:#ffc61a;color:#07182e;font-weight:800;padding:11px;border-radius:999px;text-decoration:none}
+.brand{font-weight:800;letter-spacing:.05em;font-size:.8rem}
+.src{font-size:.75rem;opacity:.75;margin:8px 0 0}
+</style></head><body>
+<div class="widget dark" id="w">
+<div class="brand">KOMMUNRADAR · ANBUDSATLASEN</div>
+<b id="t">Upphandlingar i Sverige</b>
+<div class="wstats"><div><b>23 %</b><span>ett anbud</span></div><div><b>3</b><span>median anbud</span></div><div><b>239</b><span>avtal löper ut*</span></div></div>
+<a class="wcta" id="cta" href="https://kommunradar.online/upphandlingar/?utm_source=widget&amp;utm_medium=embed&amp;utm_campaign=partner">Se affärerna gratis →</a>
+<p class="src">Nationella siffror. Källa: Anbudsatlasen (TED, över EU-trösklar), verifierad 2026-12-14. *Inom 2 år, urval 809 av 26 707. 14 dagar gratis utan kort, från 290 kr/mån.</p>
+</div>
+<script>
+var q=new URLSearchParams(location.search);
+var lan=q.get('lan'),kommun=q.get('kommun'),tema=q.get('tema'),partner=q.get('partner');
+var names={halland:'Halland',skane:'Skåne','vastra-gotaland':'Västra Götaland',stockholm:'Stockholm'};
+if(kommun){document.getElementById('t').textContent='Upphandlingar i '+kommun.charAt(0).toUpperCase()+kommun.slice(1);}
+else if(lan&&names[lan]){document.getElementById('t').textContent='Upphandlingar i '+names[lan];}
+if(tema==='ljus'){var w=document.getElementById('w');w.classList.remove('dark');w.classList.add('light');}
+if(partner){document.getElementById('cta').href='https://kommunradar.online/upphandlingar/?utm_source=widget&utm_medium=embed&utm_campaign='+encodeURIComponent(partner);}
+</script></body></html>
