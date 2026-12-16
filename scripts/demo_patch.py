@@ -85,6 +85,9 @@ def form_block(form_id):
 
 
 def patch(html: str) -> str:
+    html = _strip_block(html, JS, JE)
+    html = _strip_block(html, "<!--jul-doors:s-->", "<!--jul-doors:e-->")
+    html = _re.sub(r"\n{3,}", "\n\n", html)
     # 1. Redirect-fixen för det gamla formuläret, om det finns kvar.
     if "/*dp:v1*/" not in html and OLD in html:
         if html.count(OLD) != 1:
@@ -117,6 +120,7 @@ def patch(html: str) -> str:
             break
     else:
         sys.exit("Hittade inget prisblock att sätta formuläret före – inget ändrat.")
+    html = patch_jul(html)
     return html
 
 
@@ -127,6 +131,8 @@ def main() -> None:
     assert out.count(S) == 1 and out.count(E) == 1, "Formulärblocket saknas/dubblerat!"
     assert out.count("krdf-form") >= 2
     assert "Starta 14 dagar gratis utan kort" in out
+    assert out.count("<!--jul:s-->") == 1 and "God jul från Kommunradar" in out
+    assert out.count("<!--jul-doors:s-->") == 1 and "Anbudsatlasen" in out
     assert "Från 290 kr/mån efter provperioden" in out
     assert out.count("<!--pp:s-->") == html.count("<!--pp:s-->"), "Prismarkörer rörda!"
     assert out.count('<section id="pris">') == html.count('<section id="pris">'), "Prissektionen rörd!"
@@ -140,3 +146,96 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# --- Juldesign 2026 (godkänd av Alexander 2026-12-16) ---
+# Julband/snö/guld + tre gratisdörrar på startsidan, samma brand som Atlasen.
+# Säsongslagret tas bort senast 2027-01-07 (ägare: agenten) genom att ta bort
+# detta block och köra workflowen startsida-demoformular igen.
+import re as _re
+
+JS, JE = "<!--jul:s-->", "<!--jul:e-->"
+
+JUL_BLOCK = (
+    JS + "\n"
+    "<style>.kr-julband{background:linear-gradient(90deg,#5c0f16,#8f1d27 30%,#b8860b 50%,#8f1d27 70%,#5c0f16);"
+    "color:#fff7e0;text-align:center;padding:9px 14px;font-weight:700;position:relative;z-index:50;"
+    "font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}"
+    ".kr-julband .kr-star{color:#ffe08a;display:inline-block;animation:kr-tw 2.6s ease-in-out infinite}"
+    ".kr-snow{position:fixed;inset:0;pointer-events:none;z-index:49;overflow:hidden}"
+    ".kr-flake{position:absolute;top:-12px;color:#fff;animation:kr-fall linear infinite;text-shadow:0 0 6px #bfe6ff}"
+    "@keyframes kr-fall{to{transform:translateY(110vh) translateX(4vw) rotate(320deg)}}"
+    "@keyframes kr-tw{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}"
+    "@media(prefers-reduced-motion:reduce){.kr-flake,.kr-julband .kr-star{animation:none!important}}"
+    ".kr-doors{max-width:1040px;margin:34px auto;padding:0 18px;color:#eef5fd}"
+    ".kr-doors h2{text-align:center}.kr-doorgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}"
+    ".kr-door{display:block;text-decoration:none;color:inherit;background:linear-gradient(160deg,rgba(28,66,110,.55),rgba(10,32,58,.78));"
+    "border:1px solid rgba(120,180,230,.25);border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}"
+    ".kr-door b{color:#2fd4e8}.kr-door .kr-icon{color:#ffc61a;font-size:1.5rem}</style>\n"
+    '<div class="kr-julband"><span class="kr-star">✦</span> God jul från Kommunradar — '
+    "14 dagar gratis utan kort, från 290 kr/mån. Ingen moms tillkommer. "
+    '<span class="kr-star">✦</span></div>\n'
+    '<div class="kr-snow" id="kr-snow" aria-hidden="true"></div>\n'
+    "<script>(function(){var s=document.getElementById('kr-snow');if(!s||s.dataset.kr)return;s.dataset.kr='1';"
+    "for(var i=0;i<60;i++){var f=document.createElement('span');f.className='kr-flake';"
+    "f.textContent=Math.random()<.18?'✦':'•';f.style.left=(Math.random()*100)+'vw';"
+    "f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(7+Math.random()*9)+'s';"
+    "f.style.animationDelay=(-Math.random()*12)+'s';f.style.opacity=(.3+Math.random()*.6);s.appendChild(f);}})();</script>\n"
+    + JE + "\n"
+)
+
+DOORS = (
+    "<!--jul-doors:s-->\n"
+    '<section class="kr-doors" aria-label="Gratis verktyg">'
+    "<h2>Tre dörrar in — alla gratis att öppna ✦</h2>"
+    '<div class="kr-doorgrid">'
+    '<a class="kr-door" href="/upphandlingar/?utm_source=design-jul&utm_medium=home&utm_campaign=design-jul-2026">'
+    '<div class="kr-icon">✦</div><h3>Anbudsatlasen</h3><p>Konkurrens per län, bransch och köpare. '
+    "Gratis statistik ur TED — 23 % fick bara ett anbud, medianen är 3.</p><b>Utforska Atlasen →</b></a>"
+    '<a class="kr-door" href="/upphandlingar/konkurrenskoll/?utm_source=design-jul&utm_medium=home&utm_campaign=design-jul-2026">'
+    '<div class="kr-icon">✦</div><h3>Konkurrenskoll</h3><p>Välj län och bransch, få median anbud och '
+    "andel enanbud direkt. Verktyget jättarna gömmer bakom säljmöte.</p><b>Kör konkurrenskollen →</b></a>"
+    '<a class="kr-door" href="/upphandlingar/signaler-under-trosklarna/?utm_source=design-jul&utm_medium=home&utm_campaign=design-jul-2026">'
+    '<div class="kr-icon">✦</div><h3>Signaler under trösklarna</h3><p>Pilot för Halland + nordvästra Skåne: '
+    "kommunernas upphandlingsplaner, ärligt märkt — inte komplett bevakning.</p><b>Se signalerna →</b></a>"
+    "</div>"
+    '<p style="text-align:center;opacity:.85">Priset står här, inte i en offert: Lokal 290 / Pro 690 / '
+    "Företag 1 490 kr/mån, 14 dagar gratis utan kort, ingen moms tillkommer. Jämför gärna: Mercells "
+    "publicerade svenska nivåer börjar på 1 060 kr/mån (kontrollerat 2026-12-16).</p></section>\n"
+    "<!--jul-doors:e-->\n"
+)
+
+
+def _strip_block(html, start, end):
+    while start in html:
+        a = html.find(start)
+        b = html.find(end, a)
+        if b < 0:
+            sys.exit("Markör %s utan %s – inget ändrat." % (start, end))
+        rest = html[b + len(end):]
+        if rest.startswith("\n"):
+            rest = rest[1:]
+        html = html[:a] + rest
+    return html
+
+
+def patch_jul(html: str) -> str:
+    html = _strip_block(html, JS, JE)
+    html = _strip_block(html, "<!--jul-doors:s-->", "<!--jul-doors:e-->")
+    m = _re.search(r"<body[^>]*>", html)
+    if not m:
+        sys.exit("Hittar ingen <body> för julbandet – inget ändrat.")
+    rest = html[m.end():]
+    if rest.startswith("\n"):
+        rest = rest[1:]
+    html = html[:m.end()] + "\n" + JUL_BLOCK + rest
+    for anchor in ("<!--pp:s-->", '<section id="pris">', 'id="pris"'):
+        i = html.find(anchor)
+        if i >= 0:
+            j = html.rfind("\n", 0, i) + 1
+            if anchor == 'id="pris"':
+                j = html.rfind("<", 0, i)
+            html = html[:j] + DOORS + html[j:]
+            break
+    else:
+        sys.exit("Hittade inget prisblock för juldörrarna – inget ändrat.")
+    return html

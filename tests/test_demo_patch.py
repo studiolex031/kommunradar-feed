@@ -2,8 +2,8 @@ import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import demo_patch as dp
 
-LIVE = ("<!--pp:s--><form id=\"kr-demo-form\"></form><script>fetch('/api/demo-signup.php').then(function (d) {\n"
-        "        " + dp.OLD + "\n        msg.textContent = d.error || 'Något gick fel.';})</script>")
+LIVE = ("<html>\n<body>\n<!--pp:s--><form id=\"kr-demo-form\"></form><script>fetch('/api/demo-signup.php').then(function (d) {\n"
+        "        " + dp.OLD + "\n        msg.textContent = d.error || 'Något gick fel.';})</script>\n</body></html>")
 
 
 class DemoPatch(unittest.TestCase):

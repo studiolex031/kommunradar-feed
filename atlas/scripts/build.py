@@ -193,13 +193,13 @@ a{color:#a5f3fc}.w{max-width:1040px;margin:auto;padding:0 18px}
 header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
 .logo{display:flex;gap:10px;align-items:center;font-weight:900;letter-spacing:-.02em;font-size:19px;text-decoration:none;color:var(--txt)}
 .radar{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 0deg,#22d3ee00 0 270deg,#22d3ee 360deg),#0e1530;border:2px solid #22d3ee66}
-.btn{display:inline-block;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none;background:var(--y);color:#111;white-space:nowrap}
+.btn{display:inline-block;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;background:linear-gradient(180deg,#ffe08a,var(--y));color:#111;white-space:nowrap;box-shadow:0 10px 28px rgba(255,198,26,.32)}
 .crumbs{font-size:14px;color:var(--mut);margin:8px 0 18px}.crumbs a{color:var(--mut)}
 h1{font-size:clamp(32px,6vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px}
 h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;letter-spacing:-.015em;margin:44px 0 12px}
 .lead{font-size:20px;color:#dfe5f4;max-width:50em}.mut{color:var(--mut)}.small{font-size:14px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
-.tile{border:1px solid var(--line);background:var(--ink2);border-radius:14px;padding:16px}
+.tile{border:1px solid var(--line);background:linear-gradient(160deg,rgba(28,66,110,.55),rgba(10,32,58,.72));border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
 .tile b{display:block;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}.tile span{font-size:14px;color:var(--mut)}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:16px;background:var(--ink2)}
@@ -207,14 +207,25 @@ th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vert
 tr:last-child td{border-bottom:0}th{font-size:13px;color:var(--mut);font-weight:700;white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.links a{display:block;border:1px solid var(--line);background:var(--ink2);border-radius:10px;padding:7px 12px;text-decoration:none;color:var(--txt);font-size:15px}
-.cta{margin:48px 0;padding:26px;border-radius:18px;background:linear-gradient(120deg,#1e2a5e,#0e1530);border:1px solid #6366f155}
+.cta{margin:48px 0;padding:28px;border-radius:22px;background:linear-gradient(150deg,rgba(30,42,94,.85),rgba(10,32,58,.9));border:1px solid rgba(255,198,26,.4);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .cta h2{margin-top:0}.note{border-left:3px solid var(--c);padding:4px 14px;color:#dfe5f4;margin:18px 0}
 @media(max-width:520px){.logo{font-size:16px;gap:7px}.radar{width:24px;height:24px}header .btn{padding:9px 11px;font-size:14px}}
 footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0 40px;color:var(--mut);font-size:14px}footer a{color:var(--mut)}
+.kr-julband{background:linear-gradient(90deg,#5c0f16,#8f1d27 30%,#b8860b 50%,#8f1d27 70%,#5c0f16);color:#fff7e0;text-align:center;padding:9px 14px;font-weight:700;position:relative;z-index:50;margin:0 -18px}
+.kr-julband .kr-star{color:#ffe08a;display:inline-block;animation:kr-tw 2.6s ease-in-out infinite}
+.kr-snow{position:fixed;inset:0;pointer-events:none;z-index:49;overflow:hidden}.kr-flake{position:absolute;top:-12px;color:#fff;animation:kr-fall linear infinite;text-shadow:0 0 6px #bfe6ff}
+@keyframes kr-fall{to{transform:translateY(110vh) translateX(4vw) rotate(320deg)}}@keyframes kr-tw{0%,100%{opacity:.45}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.kr-flake,.kr-julband .kr-star{animation:none!important}}
 """
 HIDE_EXPIRED = ("<script>document.querySelectorAll('[data-deadline]').forEach(function(r){"
                 "if(new Date(r.dataset.deadline+'T23:59:59')<new Date())r.remove()})</script>")
 OFFER = "14 dagar gratis utan kort. Sedan från 290 kr/mån, ingen bindningstid."
+# Julvariant 2026: tas bort senast 2027-01-07 (ägare: agenten, se marketing-log).
+JUL_SNOW = ("<script>(function(){var s=document.getElementById('kr-snow');if(!s)return;"
+            "for(var i=0;i<60;i++){var f=document.createElement('span');f.className='kr-flake';"
+            "f.textContent=Math.random()<.18?'✦':'•';f.style.left=(Math.random()*100)+'vw';"
+            "f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(7+Math.random()*9)+'s';"
+            "f.style.animationDelay=(-Math.random()*12)+'s';f.style.opacity=(.3+Math.random()*.6);s.appendChild(f);}})();</script>")
 
 
 def page(path, title, desc, crumbs, body, dataset=None):
@@ -239,12 +250,12 @@ def page(path, title, desc, crumbs, body, dataset=None):
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/atlas.css">
 <script type="application/ld+json">{ld_json}</script></head>
-<body><div class="w"><header><a class="logo" href="/"><span class="radar"></span>KOMMUNRADAR</a><a class="btn" href="/#pris">Prova 14 dagar gratis utan kort</a></header>
+<body><!--jul:s--><div class="kr-julband"><span class="kr-star">✦</span> God jul från Kommunradar och Anbudsatlasen — 14 dagar gratis utan kort, från 290 kr/mån. Ingen moms tillkommer. <span class="kr-star">✦</span></div><div class="kr-snow" id="kr-snow" aria-hidden="true"></div><!--jul:e--><div class="w"><header><a class="logo" href="/"><span class="radar"></span>KOMMUNRADAR</a><a class="btn" href="/#pris">Prova 14 dagar gratis utan kort</a></header>
 <nav class="crumbs" aria-label="Brödsmulor">{crumb_html}</nav>
 <main>{body}
 <aside class="cta"><h2>Få nya upphandlingar i mejlen varje morgon</h2><p>Kommunradar matchar nya upphandlingar över EU:s tröskelvärden mot dina bevakningsord och ditt län. {OFFER}</p><a class="btn" href="/">Se hur det fungerar</a></aside>
 </main>
-<footer>Data från <a href="https://ted.europa.eu/" rel="nofollow">TED</a>, Europeiska unionens databas för upphandlingar, bearbetad av Kommunradar. Bara upphandlingar som publiceras i TED ingår, alltså i regel över EU:s tröskelvärden. Kommunradar är inte en myndighet och är inte ansluten till EU eller Upphandlingsmyndigheten. Uppdaterad {fdate(TODAY)}. <a href="{BASE}/metod/">Så räknar vi</a> · <a href="/villkor.html">Villkor</a> · <a href="/integritet.html">Integritet</a></footer></div>{HIDE_EXPIRED}</body></html>
+<footer>Data från <a href="https://ted.europa.eu/" rel="nofollow">TED</a>, Europeiska unionens databas för upphandlingar, bearbetad av Kommunradar. Bara upphandlingar som publiceras i TED ingår, alltså i regel över EU:s tröskelvärden. Kommunradar är inte en myndighet och är inte ansluten till EU eller Upphandlingsmyndigheten. Uppdaterad {fdate(TODAY)}. <a href="{BASE}/metod/">Så räknar vi</a> · <a href="/villkor.html">Villkor</a> · <a href="/integritet.html">Integritet</a></footer></div>{HIDE_EXPIRED}{JUL_SNOW}</body></html>
 """
     out = DIST / path.lstrip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
