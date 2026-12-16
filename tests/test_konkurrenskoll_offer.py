@@ -12,3 +12,10 @@ def test_no_stale():
     assert "990 kr" not in t and "7 dagar" not in t and "grundarpris" not in t.lower()
 def test_no_preview():
     t=text(); assert "FÖRHANDSVISNING" not in t and "utm_medium=preview" not in t
+
+def test_widget_url_under_upphandlingar():
+    # atlas.yml speglar bara dist/upphandlingar till servern; widgeten måste ligga där.
+    t=text(); assert "https://kommunradar.online/upphandlingar/widget/" in t
+    assert "kommunradar.online/widget/" not in t
+    build=(ROOT/"atlas/scripts/build.py").read_text()
+    assert 'DIST / BASE.lstrip("/") / "widget"' in build
