@@ -133,6 +133,14 @@ def main() -> None:
     assert "Starta 14 dagar gratis utan kort" in out
     assert out.count("<!--jul:s-->") == 1 and "God jul från Kommunradar" in out
     assert out.count("<!--jul-doors:s-->") == 1 and "Anbudsatlasen" in out
+    # Placering: dörrar + Mercell-ankare före prisblocket, aldrig efter.
+    _pris = out.find('<section id="pris">')
+    if _pris >= 0:
+        assert out.find("<!--jul-doors:s-->") < _pris, "Juldörrarna efter prisblocket!"
+        assert out.find("1 060 kr/mån") < _pris, "Mercell-ankaret efter prisblocket!"
+    for _offer in ("14 dagar gratis utan kort", "290", "690", "1 490 kr/mån"):
+        assert _offer in out, "Erbjudande saknas: " + _offer
+    assert not _re.search(r"(?<!1 )(?<!\d)490 kr", out.split("<!--jul-doors:s-->")[1].split("<!--jul-doors:e-->")[0])
     assert "Från 290 kr/mån efter provperioden" in out
     assert out.count("<!--pp:s-->") == html.count("<!--pp:s-->"), "Prismarkörer rörda!"
     assert out.count('<section id="pris">') == html.count('<section id="pris">'), "Prissektionen rörd!"
@@ -226,14 +234,22 @@ def patch_jul(html: str) -> str:
     if rest.startswith("\n"):
         rest = rest[1:]
     html = html[:m.end()] + "\n" + JUL_BLOCK + rest
-    for anchor in ("<!--pp:s-->", '<section id="pris">', 'id="pris"'):
-        i = html.find(anchor)
-        if i >= 0:
-            j = html.rfind("\n", 0, i) + 1
-            if anchor == 'id="pris"':
-                j = html.rfind("<", 0, i)
-            html = html[:j] + DOORS + html[j:]
-            break
+    # Dörrarna ska ligga FÖRE prisblocket (godkänd förhandsvisning).
+    # Ankra mot själva prissektionen: på live-sidan sitter <!--pp:s-->
+    # sent (efter pris/FAQ/sidfot), så pp-ankaret ensamt placerade
+    # dörrarna längst ned. Ligger pp:s direkt före prissektionen
+    # infogas före markören, annars direkt före sektionen.
+    m = _re.search(r'<section[^>]*\bid="pris"', html)
+    if m:
+        j = html.rfind("\n", 0, m.start()) + 1
+        pp = html.rfind("<!--pp:s-->", 0, m.start())
+        if pp >= 0 and not html[pp + len("<!--pp:s-->"):m.start()].strip():
+            j = html.rfind("\n", 0, pp) + 1
+        html = html[:j] + DOORS + html[j:]
+    elif "<!--pp:s-->" in html:
+        i = html.find("<!--pp:s-->")
+        j = html.rfind("\n", 0, i) + 1
+        html = html[:j] + DOORS + html[j:]
     else:
         sys.exit("Hittade inget prisblock för juldörrarna – inget ändrat.")
     return html

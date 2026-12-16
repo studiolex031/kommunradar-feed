@@ -47,3 +47,20 @@ def test_demo_patch_kors_som_skript(tmp_path):
                          str(out), str(out2)], capture_output=True, text=True)
     assert r2.returncode == 0, r2.stderr
     assert out2.read_text() == t
+
+def test_juldorrar_fore_prisblocket_aven_nar_pp_sitter_sent():
+    # Regression 2026-12-16: på live-sidan sitter <!--pp:s--> efter
+    # prisblock/FAQ/sidfot/demoformulär, så dörrarna hamnade längst ned.
+    import demo_patch as dp
+    live = ("<html>\n<body>\n<h1>K</h1>\n"
+            "<section id=\"pris\">Lokal 290 Pro 690 Företag 1 490 kr/mån</section>\n"
+            "<section>FAQ</section>\n<footer>Sidfot</footer>\n"
+            "<form id=\"kr-demo-form\"></form>\n<!--pp:s-->\n</body></html>")
+    out = dp.patch(live)
+    assert out.count("<!--jul-doors:s-->") == 1
+    assert out.find("<!--jul-doors:s-->") < out.find('<section id="pris">')
+    assert out.find("1 060 kr/mån") < out.find('<section id="pris">')
+    assert "14 dagar gratis utan kort" in out
+    assert not re.search(r"(?<!1 )(?<!\d)490 kr", out)
+    assert "990 kr" not in out and "7 dagar gratis" not in out
+    assert dp.patch(out) == out
