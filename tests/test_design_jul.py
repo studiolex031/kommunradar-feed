@@ -1,4 +1,4 @@
-import pathlib, re, sys
+import pathlib, re, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 FILES = [ROOT/"atlas/static/konkurrenskoll.html", ROOT/"atlas/static/signaler-under-trosklarna.html",
@@ -27,3 +27,23 @@ def test_startsida_jul_idempotent():
     assert out.count("<!--jul:s-->") == 1 and "God jul från Kommunradar" in out
     assert "Anbudsatlasen" in out and "1 060 kr/mån" in out
     assert dp.patch(out) == out
+
+def test_demo_patch_kors_som_skript(tmp_path):
+    # Workflowen kör "python scripts/demo_patch.py live.html index.out.html".
+    # Regression: julblocket definierades efter main-guarden, så skriptet
+    # kraschade med NameError trots att import-testerna var gröna.
+    live = tmp_path / "live.html"; out = tmp_path / "index.out.html"
+    live.write_text("<html>\n<body>\n<h1>K</h1>\n<!--pp:s-->\n"
+                    "<section id=\"pris\">290 690 1 490</section>\n</body></html>")
+    r = subprocess.run([sys.executable, str(ROOT / "scripts/demo_patch.py"),
+                        str(live), str(out)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    t = out.read_text()
+    assert t.count("<!--jul:s-->") == 1 and "God jul från Kommunradar" in t
+    assert t.count("<!--jul-doors:s-->") == 1 and "1 060 kr/mån" in t
+    # Andra körningen (idempotens via CLI) ger exakt samma fil.
+    out2 = tmp_path / "index.out2.html"
+    r2 = subprocess.run([sys.executable, str(ROOT / "scripts/demo_patch.py"),
+                         str(out), str(out2)], capture_output=True, text=True)
+    assert r2.returncode == 0, r2.stderr
+    assert out2.read_text() == t
