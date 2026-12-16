@@ -20,6 +20,10 @@ class VeckobrevOfferTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 fix.check(f"{fix.NEW} {stale}")
 
+    def test_kallfilen_har_aktuellt_erbjudande(self):
+        src = (Path(__file__).resolve().parent.parent / "veckobrev.html").read_text(encoding="utf-8")
+        fix.check(src)
+
     def test_okand_sida_stoppas(self):
         with self.assertRaises(SystemExit):
             fix.patch("<html>Checking your browser</html>")
