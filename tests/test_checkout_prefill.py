@@ -97,6 +97,19 @@ class CheckoutPhpTests(unittest.TestCase):
         self.assertNotIn("customer_email", p)
         self.assertNotIn("subscription_data[metadata][keywords]", p)
 
+    def test_client_reference_id_carries_utm_content(self):
+        # Mätpunkt B (2026-12-19): postens identitet till Stripe för trial/betalt-koppling.
+        values = {"keywords": "städ", "lan": "skane", "email": "", "client_reference_id": "hookA-test"}
+        p = php([{"fn": "params", "link": PRO_LINK, "items": ITEMS, "values": values}])[0]
+        self.assertEqual(p["client_reference_id"], "hookA-test")
+        self.assertEqual(p["metadata[utm_content]"], "hookA-test")
+        self.assertEqual(p["subscription_data[metadata][utm_content]"], "hookA-test")
+        # Utan id: ingen client_reference_id alls (gamla anrop oförändrade).
+        values2 = {"keywords": "städ", "lan": "skane", "email": ""}
+        p2 = php([{"fn": "params", "link": PRO_LINK, "items": ITEMS, "values": values2}])[0]
+        self.assertNotIn("client_reference_id", p2)
+        self.assertNotIn("metadata[utm_content]", p2)
+
     def test_one_time_price_uses_payment_mode(self):
         link = dict(PRO_LINK, subscription_data=None)
         items = [{"price": {"id": "price_once", "recurring": None}, "quantity": 1}]

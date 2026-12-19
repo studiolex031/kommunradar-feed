@@ -231,7 +231,16 @@ function kr_session_params(array $link, array $items, array $values, string $can
         $n++;
     }
 
+    // Mätpunkt B (godkänd 2026-12-19): postens identitet (utm_content) som
+    // client_reference_id + metadata, så trial/betalt kan kopplas till rätt post.
+    $ref = (string) ($values['client_reference_id'] ?? '');
+    if ($ref !== '') {
+        $p['client_reference_id'] = $ref;
+    }
     $meta = array_merge($link['metadata'] ?? [], ['app' => 'kommunradar', 'payment_link' => $link['id'], 'source' => 'prefilled-checkout']);
+    if ($ref !== '') {
+        $meta['utm_content'] = $ref;
+    }
     if ($values['keywords'] !== '') {
         $meta['keywords'] = $values['keywords'];
     }
@@ -242,7 +251,7 @@ function kr_session_params(array $link, array $items, array $values, string $can
         $p["metadata[$k]"] = (string) $v;
     }
     if ($recurring) {
-        $subMeta = array_merge($link['subscription_data']['metadata'] ?? [], array_intersect_key($meta, ['keywords' => 1, 'lan' => 1, 'app' => 1]));
+        $subMeta = array_merge($link['subscription_data']['metadata'] ?? [], array_intersect_key($meta, ['keywords' => 1, 'lan' => 1, 'app' => 1, 'utm_content' => 1]));
         foreach ($subMeta as $k => $v) {
             $p["subscription_data[metadata][$k]"] = (string) $v;
         }
@@ -289,10 +298,12 @@ if (!preg_match('#^https://buy\.stripe\.com/[A-Za-z0-9]+$#', $linkUrl)) {
     kr_out(400, ['error' => 'Okänd betallänk.']);
 }
 $email = trim((string) ($in['email'] ?? ''));
+$refIn = (string) ($in['client_reference_id'] ?? '');
 $values = [
     'keywords' => kr_keywords((string) ($in['keywords'] ?? '')),
     'lan' => kr_county((string) ($in['lan'] ?? '')),
     'email' => (filter_var($email, FILTER_VALIDATE_EMAIL) && strlen($email) <= 200) ? $email : '',
+    'client_reference_id' => preg_match('/^[A-Za-z0-9._-]{1,200}$/', $refIn) ? $refIn : '',
 ];
 if ($values['keywords'] === '' && $values['lan'] === null && $values['email'] === '') {
     kr_out(422, ['error' => 'Inget att fylla i.']);
