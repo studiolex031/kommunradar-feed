@@ -13,3 +13,7 @@
 # RewriteEngine On
 # RewriteCond %{HTTPS} off
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Undersida inköpscentral-flytten (2026-12-19): filen publiceras via media/-spegeln.
+RewriteEngine On
+RewriteRule ^inkopscentral-flytten/?$ media/inkopscentral-flytten/index.html [L]
