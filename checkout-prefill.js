@@ -61,6 +61,22 @@
     return email ? link + (link.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(email) : link;
   }
 
+  // Mätpunkt B (godkänd 2026-12-19): postens identitet (utm_content) följer med till
+  // Stripe som client_reference_id, så trial/betalt kan kopplas till rätt post.
+  // Sparas lokalt så den överlever sidbyten fram till klicket och tack-sidan.
+  function utmContent() {
+    try {
+      var c = new URLSearchParams(location.search).get('utm_content');
+      if (c) { localStorage.setItem('kr_utm_content', c); return c; }
+      return localStorage.getItem('kr_utm_content') || '';
+    } catch (e) { return ''; }
+  }
+  utmContent();
+  function withRef(link) {
+    var c = utmContent();
+    return c ? link + (link.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(c) : link;
+  }
+
   // Visar direkt att något händer, och återställs när man kommer tillbaka med bakåtknappen
   // (annars låg knappen kvar "upptagen" och nästa klick gjorde ingenting).
   var busyUntil = 0, busyEl = null;
@@ -86,16 +102,16 @@
 
   function go(link, el) {
     var v = collect();
-    if (!v.keywords && !v.lan && !v.email) { location.href = link; return; }
+    if (!v.keywords && !v.lan && !v.email) { location.href = withRef(link); return; }
     if (Date.now() < busyUntil) return;
     setBusy(el);
-    var fallback = function () { location.href = withEmail(link, v.email); setTimeout(clearBusy, 3000); };
+    var fallback = function () { location.href = withRef(withEmail(link, v.email)); setTimeout(clearBusy, 3000); };
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 5000);
     fetch(API, {
       method: 'POST', credentials: 'same-origin', signal: ctrl ? ctrl.signal : undefined,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ link: link, keywords: v.keywords, lan: v.lan, email: v.email, website: val('[name=website]') })
+      body: JSON.stringify({ link: link, keywords: v.keywords, lan: v.lan, email: v.email, client_reference_id: utmContent(), website: val('[name=website]') })
     }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       clearTimeout(timer);
       if (d && typeof d.url === 'string' && d.url.indexOf('https://checkout.stripe.com/') === 0) {
@@ -125,6 +141,7 @@
     var link = /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(href.split('?')[0]) ? href.split('?')[0] : CFG.paymentLink;
     if (!link) return;
     e.preventDefault(); e.stopImmediatePropagation();
+    if (window.gtag) gtag('event', 'begin_checkout', { link_url: link });
     go(link, a);
   }, true);
 })();
