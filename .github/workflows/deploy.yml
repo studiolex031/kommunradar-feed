@@ -20,6 +20,7 @@ on:
       - "favicon.svg"
       - "sitemap.xml"
       - "app/**"
+      - "ska-krav-upphandling-checklista/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 permissions: {contents: read}
@@ -45,13 +46,14 @@ jobs:
             open --env-password -u \"$FTP_USERNAME\" \"$FTP_SERVER\"; \
             mput -O ${FTP_DIR} $files; \
             mirror -R --parallel=4 app ${FTP_DIR}app; \
-            mirror -R --parallel=2 media ${FTP_DIR}media"
+            mirror -R --parallel=2 media ${FTP_DIR}media; \
+          mirror -R --parallel=2 ska-krav-upphandling-checklista ${FTP_DIR}ska-krav-upphandling-checklista"
       - name: Kontrollera att allt är ute
         if: ${{ env.FTP_SERVER != '' }}
         run: |
           sleep 5
           fail=0
-          for u in veckobrev.html tack-veckobrev.html video.html robots.txt config.js app/ media/blueberry-teaser.mp4; do
+          for u in veckobrev.html tack-veckobrev.html video.html robots.txt config.js app/ media/blueberry-teaser.mp4 ska-krav-upphandling-checklista/; do
             code=$(curl -sS -o /dev/null -w '%{http_code}' "https://kommunradar.online/$u?n=$GITHUB_RUN_ID")
             echo "$u -> $code"
             [ "$code" = "200" ] || fail=1
