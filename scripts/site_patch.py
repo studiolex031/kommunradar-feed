@@ -8,22 +8,29 @@ hur mång gånger som helst utan att röra prissektionen (<!--pp:s-->) eller nå
 
 Användning: python scripts/site_patch.py <in.html> <ut.html>
 """
+import re
 import sys
 
 LEAD_OLD = '<p class="lead">Kommunen, regionen och staten köper för miljarder varje månad. Kommunradar hittar de affärer som passar <b>din bransch i ditt län</b> — och mejlar dem till dig varje morgon.</p>'
 LEAD_NEW = '<p class="lead">Kommunradar hittar affären. <b>Blueberry Station</b> hjälper dig vinna den — AI:n läser 50–200 sidor förfrågningsunderlag åt dig och ger go/no-go med ska-kraven på sidhänvisning, innan du lagt en hel dag på anbudet. Resten mejlas till dig varje morgon.</p>'
 S, E = "<!--sp:s-->", "<!--sp:e-->"
-GA_S, GA_E = "<!--ga:s-->", "<!--ga:e-->"
+GA_S, GA_E = "<!--ga:s-->", "<!--ga:e-->"  # äldre GA-block, tas bort vid patchning
+CONSENT_S, CONSENT_E = "<!--kr-consent:s-->", "<!--kr-consent:e-->"
 
-GA_SNIPPET = (
-    GA_S + "\n"
-    '<script async src="https://www.googletagmanager.com/gtag/js?id=G-64NBW3KQKJ"></script>\n'
-    "<script>\n"
-    "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
-    "gtag('js',new Date());gtag('config','G-64NBW3KQKJ');\n"
-    "document.addEventListener('click',function(e){var a=e.target.closest('[data-buy]');if(a&&window.gtag)gtag('event','checkout_start',{value:990});var g=e.target.closest('#gatego');if(g&&window.gtag)gtag('event','lead_submit');});\n"
-    "</script>\n"
-    + GA_E
+# Cookie-Paket A (2026-12-23): GA laddas aldrig direkt. Consent-modulen
+# (/media/cookie-consent.js, publiceras av deploy.yml) visar banner, sparar valet i
+# kr_cookie_consent och laddar GA först efter statistik-samtycke. Händelserna
+# nedan går via window.gtag-stubben i consent-modulen och tappas tyst utan
+# samtycke. checkout_start med stale värde 990 är borttagen; begin_checkout
+# skickas av checkout-prefill.js/site.js.
+CONSENT_SNIPPET = (
+    CONSENT_S +
+    "<script>window.__CONSENT_CONFIG__={cookieName:'kr_cookie_consent',gaId:'G-64NBW3KQKJ',"
+    "brand:'Kommunradar',policyUrl:'/integritet.html',theme:'kommunradar'};</script>"
+    '<script src="/media/cookie-consent.js"></script>'
+    "<script>document.addEventListener('click',function(e){var g=e.target.closest('#gatego');"
+    "if(g&&window.gtag)gtag('event','lead_submit');});</script>"
+    + CONSENT_E
 )
 
 # 1. Hero-knappen renderar resultatet under vikningen utan att visa något. Scrolla dit istället.
@@ -47,7 +54,7 @@ STYLE = (
     "<style>\n"
     ".gfree{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}\n"
     ".gfree input{flex:1;min-width:0;background:#0e1530;color:#fff;border:1px solid var(--line);"
-    "border-radius:12px;padding:12px 14px;font:600 16px \"Inter Tight\",system-ui,sans-serif;outline:0}\n"
+    "border-radius:12px;padding:12px 14px;font:600 16px system-ui,sans-serif;outline:0}\n"
     ".gfree input:focus{border-color:#fbbf24}\n"
     ".gfree .btn{white-space:nowrap}\n"
     "@media(max-width:560px){.gfree{flex-direction:column}.gfree .btn{width:100%}}\n"
@@ -77,7 +84,7 @@ BLOCK = S + STYLE + SCRIPT + E
 
 def patch(html: str) -> str:
     # Ta bort tidigare version av våra ändringar (både sp-blocket och ga-blocket).
-    for ms, me in ((GA_S, GA_E), (S, E)):
+    for ms, me in ((GA_S, GA_E), (CONSENT_S, CONSENT_E), (S, E)):
         start = 0
         while True:
             a = html.find(ms, start)
@@ -88,6 +95,9 @@ def patch(html: str) -> str:
                 sys.exit("Markör %s utan %s – inget ändrat." % (ms, me))
             html = html[:a] + html[b + len(me):]
             start = a
+    # Cookie-Paket A: Google Fonts bort (systemtypsnitt i stället), så
+    # besökarens IP inte skickas till Google vid sidladdning.
+    html = re.sub(r'<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?', "", html)
     html = html.replace("\n\n</body>", "\n</body>")
     html = html.replace("\n\n</head>", "\n</head>")
 
@@ -110,7 +120,7 @@ def patch(html: str) -> str:
 
     j = html.rfind("</head>")
     if j >= 0:
-        html = html[:j].rstrip() + "\n" + GA_SNIPPET + "\n" + html[j:]
+        html = html[:j].rstrip() + "\n" + CONSENT_SNIPPET + "\n" + html[j:]
     i = html.rfind("</body>")
     if i < 0:
         sys.exit("Hittade inget </body> – inget ändrat.")
@@ -126,8 +136,10 @@ def main() -> None:
     assert out.count("<div class=\"gfree\">") == 1
     assert out.count("id=\"gatemail\"") == 1
     assert out.count(BLOCK) == 1
-    assert out.count(GA_S) == 1
-    assert out.count("G-64NBW3KQKJ") >= 2
+    assert out.count(CONSENT_S) == 1 and out.count(CONSENT_E) == 1
+    assert "googletagmanager" not in out, "GA får aldrig laddas före samtycke!"
+    assert "checkout_start" not in out and "value:990" not in out
+    assert "fonts.googleapis" not in out and "fonts.gstatic" not in out, "Google Fonts kvar!"
     assert out.count('<section id="pris">') == html.count('<section id="pris">'), "Prissektionen rörd!"
     assert out.count("<!--pp:s-->") == html.count("<!--pp:s-->"), "Prismarkörer rörda!"
     open(dst, "w", encoding="utf-8").write(out)
