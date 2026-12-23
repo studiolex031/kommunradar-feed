@@ -30,7 +30,7 @@ def main() -> None:
     html = open(src, encoding="utf-8").read()
     out = patch(html, version)
     assert out.count(S) == 1 and out.count(E) == 1
-    for marker in ("<!--pp:s-->", "/*dp:v1*/", "<!--sp:s-->", 'id="kr-demo-form"'):
+    for marker in ("<!--pp:s-->", "/*dp:v1*/", "<!--sp:s-->", 'id="kr-demo-form"', "<!--kr-consent:s-->", "cookie-consent.js"):
         assert out.count(marker) == html.count(marker), f"{marker} rördes!"
     assert abs(len(out) - len(html)) < 400
     open(dst, "w", encoding="utf-8").write(out)

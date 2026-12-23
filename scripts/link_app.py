@@ -121,6 +121,8 @@ if __name__ == "__main__":
     src, dst = sys.argv[1], sys.argv[2]
     html = open(src, encoding="utf-8").read()
     out = patch(html)
+    assert out.count("<!--kr-consent:s-->") == html.count("<!--kr-consent:s-->"), "Consent-blocket rört!"
+    assert out.count("cookie-consent.js") == html.count("cookie-consent.js"), "Consent-skriptet rört!"
     if len(out) < 10_000 or out.count("</html>") != 1:
         raise SystemExit("Resultatet ser fel ut – publicerar inte.")
     open(dst, "w", encoding="utf-8").write(out)

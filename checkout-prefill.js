@@ -16,9 +16,21 @@
   var STORE = 'kr_prefill_v1';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  // localStorage så att sökningen följer med även efter omladdning, bakåtknapp eller ny flik.
-  function load() { try { return JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { return {}; } }
-  function save(v) { try { localStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {} }
+  // Funktionell lagring (Paket A): sessionStorage med 24 timmars utgångstid.
+  // Bara det besökaren själv skrivit (bevakningsord, län, e-post) så det kan
+  // fyllas i kassan; ingen statistik, ingen koppling till GA.
+  var MAX_AGE = 24 * 3600 * 1000;
+  function load() {
+    try {
+      var v = JSON.parse(sessionStorage.getItem(STORE) || '{}') || {};
+      if (v && v._ts && Date.now() - v._ts > MAX_AGE) { sessionStorage.removeItem(STORE); return {}; }
+      return v;
+    } catch (e) { return {}; }
+  }
+  function save(v) {
+    try { v._ts = Date.now(); sessionStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {}
+    try { localStorage.removeItem(STORE); } catch (e) {} // städa äldre obegränsad lagring
+  }
   function val(sel) { var el = document.querySelector(sel); return el && typeof el.value === 'string' ? el.value.trim() : ''; }
 
   // Demoformuläret skickas via fetch – kom ihåg vad som angavs, även om sidan laddas om.
@@ -61,10 +73,14 @@
     return email ? link + (link.indexOf('?') < 0 ? '?' : '&') + 'prefilled_email=' + encodeURIComponent(email) : link;
   }
 
-  // Mätpunkt B (godkänd 2026-12-19): postens identitet (utm_content) följer med till
-  // Stripe som client_reference_id, så trial/betalt kan kopplas till rätt post.
-  // Sparas lokalt så den överlever sidbyten fram till klicket och tack-sidan.
+  // Mätpunkt B (godkänd 2026-12-19, consent-gated 2026-12-23): postens identitet
+  // (utm_content) följer med till Stripe som client_reference_id bara efter
+  // statistik-samtycke, och sparas lokalt bara då.
+  function statsConsent() {
+    return !!(window.CookieConsent && window.CookieConsent.getChoice() === true);
+  }
   function utmContent() {
+    if (!statsConsent()) return '';
     try {
       var c = new URLSearchParams(location.search).get('utm_content');
       if (c) { localStorage.setItem('kr_utm_content', c); return c; }

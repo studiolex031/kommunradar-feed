@@ -411,6 +411,7 @@ header("Content-Security-Policy: default-src 'self'; style-src 'unsafe-inline'; 
     </form>
   </section>
   <p class="hint" style="text-align:center;margin-top:18px">Frågor? Svara på valfritt mejl från oss eller skriv till hej@kommunradar.online.</p>
+  <p class="hint" style="text-align:center;margin-top:8px"><a href="/integritet.html">Integritet och cookies</a></p>
 </main>
 <script>
 (function () {
