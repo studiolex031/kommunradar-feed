@@ -112,7 +112,12 @@ def patch(html: str) -> str:
 
     if GATE_OLD in html:
         html = html.replace(GATE_OLD, GATE_NEW, 1)
-    elif '<div class="gfree">' not in html:
+    elif '<div class="gfree">' in html or 'data-checkout' in html:
+        # Nuvarande live-gate (checkout-prefill, verifierad 2026-12-27) använder
+        # data-checkout-knappar i stället för e-postgaten. Behåll den orörd;
+        # consent-blocket nedan är det enda som läggs till.
+        pass
+    else:
         sys.exit("Hittade varken gatens gamla eller nya formulär – sidan ser annorlunda ut. Inget ändrat.")
 
     if LEAD_OLD in html:
@@ -133,8 +138,8 @@ def main() -> None:
     html = open(src, encoding="utf-8").read()
     out = patch(html)
     assert out.count(GO_NEW) >= 1
-    assert out.count("<div class=\"gfree\">") == 1
-    assert out.count("id=\"gatemail\"") == 1
+    assert (out.count("<div class=\"gfree\">") == 1
+            and out.count("id=\"gatemail\"") == 1) or "data-checkout" in out
     assert out.count(BLOCK) == 1
     assert out.count(CONSENT_S) == 1 and out.count(CONSENT_E) == 1
     assert "googletagmanager" not in out, "GA får aldrig laddas före samtycke!"
