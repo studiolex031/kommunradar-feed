@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T05:11:38+00:00",
+ "updated": "2026-12-27T05:11:36+00:00",
  "source": "TED (ted.europa.eu)",
- "count": 1310,
+ "count": 1301,
  "leads": [
   {
    "id": "903305-2026",
@@ -25268,39 +25268,6 @@
    "score": 10
   },
   {
-   "id": "830329-2026",
-   "title": "Skeppsteknisk kompetens (2026-253)",
-   "buyer": "Polarforskningssekretariatet",
-   "city": "Luleå",
-   "region": "Stockholm",
-   "regions": [
-    "Stockholm",
-    "Norrbotten"
-   ],
-   "published": "2026-11-30",
-   "deadline": "2026-12-26",
-   "type": "cn-standard",
-   "cpv": [
-    "50000000",
-    "50240000",
-    "50241000",
-    "71000000",
-    "71300000",
-    "71318000",
-    "71320000",
-    "71330000",
-    "71336000",
-    "71630000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult",
-    "Service & underhåll"
-   ],
-   "value_sek": 5000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/830329-2026",
-   "score": 0
-  },
-  {
    "id": "830128-2026",
    "title": "Inredning, dekoration och säsongsartiklar samt hemlika möbler.",
    "buyer": "Falkenbergs Kommun",
@@ -26715,28 +26682,6 @@
    "value_sek": null,
    "url": "https://ted.europa.eu/sv/notice/-/detail/825536-2026",
    "score": 10
-  },
-  {
-   "id": "825494-2026",
-   "title": "EBR-montör 2027-2029",
-   "buyer": "Härjeåns Nät AB",
-   "city": "SVEG",
-   "region": "Jämtland",
-   "regions": [
-    "Jämtland"
-   ],
-   "published": "2026-11-27",
-   "deadline": "2026-12-26",
-   "type": "cn-standard",
-   "cpv": [
-    "65000000"
-   ],
-   "categories": [
-    "Energi- & vattentjänster"
-   ],
-   "value_sek": 5000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/825494-2026",
-   "score": 0
   },
   {
    "id": "825375-2026",
@@ -32106,178 +32051,6 @@
    ],
    "value_sek": 2000000,
    "url": "https://ted.europa.eu/sv/notice/-/detail/786291-2026",
-   "score": 20
-  },
-  {
-   "id": "786250-2026",
-   "title": "Analystjänster",
-   "buyer": "Hässleholm Miljö AB",
-   "city": "Vankiva",
-   "region": "Skåne",
-   "regions": [
-    "Skåne"
-   ],
-   "published": "2026-11-11",
-   "deadline": "2027-01-10",
-   "type": "cn-standard",
-   "cpv": [
-    "71620000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": 8000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/786250-2026",
-   "score": 0
-  },
-  {
-   "id": "786192-2026",
-   "title": "Byggledare Bro, Stora Projekt, Norrbotniabanan",
-   "buyer": "Trafikverket Myndighet",
-   "city": "BORLÄNGE",
-   "region": "Västerbotten",
-   "regions": [
-    "Västerbotten"
-   ],
-   "published": "2026-11-11",
-   "deadline": "2027-01-11",
-   "type": "cn-standard",
-   "cpv": [
-    "71000000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": 10200000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/786192-2026",
-   "score": 0
-  },
-  {
-   "id": "785969-2026",
-   "title": "Utförandeentreprenad Sörredsvägens anslutning till hamnen söderut",
-   "buyer": "Stadsmiljöförvaltningen",
-   "city": "Göteborg",
-   "region": "Västra Götaland",
-   "regions": [
-    "Västra Götaland"
-   ],
-   "published": "2026-11-11",
-   "deadline": "2027-01-21",
-   "type": "cn-standard",
-   "cpv": [
-    "45000000",
-    "45220000",
-    "45340000"
-   ],
-   "categories": [
-    "Bygg & anläggning"
-   ],
-   "value_sek": 61400000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/785969-2026",
-   "score": 10
-  },
-  {
-   "id": "785605-2026",
-   "title": "Drift och avhjälpande underhåll utemiljö",
-   "buyer": "Bostadsstiftelsen Signalisten i Solna",
-   "city": "SOLNA",
-   "region": "Stockholm",
-   "regions": [
-    "Stockholm"
-   ],
-   "published": "2026-11-11",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "77300000",
-    "77310000",
-    "77312000",
-    "77312100",
-    "77314000",
-    "77314100",
-    "90620000",
-    "90630000",
-    "90900000"
-   ],
-   "categories": [
-    "Avfall, städ & miljö",
-    "Park, skog & grönyta"
-   ],
-   "value_sek": 90000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/785605-2026",
-   "score": 10
-  },
-  {
-   "id": "784275-2026",
-   "title": "Väg 50 Nykyrka-Brattebro backe",
-   "buyer": "Trafikverket Myndighet",
-   "city": "BORLÄNGE",
-   "region": "Uppsala",
-   "regions": [
-    "Uppsala",
-    "Södermanland",
-    "Östergötland",
-    "Örebro",
-    "Västmanland"
-   ],
-   "published": "2026-11-11",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "45220000"
-   ],
-   "categories": [
-    "Bygg & anläggning"
-   ],
-   "value_sek": 850000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/784275-2026",
-   "score": 0
-  },
-  {
-   "id": "783393-2026",
-   "title": "Byggledare Mark, Stora Projekt, Norrbotniabanan",
-   "buyer": "Trafikverket Myndighet",
-   "city": "BORLÄNGE",
-   "region": "Västerbotten",
-   "regions": [
-    "Västerbotten"
-   ],
-   "published": "2026-11-11",
-   "deadline": "2027-01-11",
-   "type": "cn-standard",
-   "cpv": [
-    "71000000"
-   ],
-   "categories": [
-    "Arkitekt- & teknikkonsult"
-   ],
-   "value_sek": 10200000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/783393-2026",
-   "score": 0
-  },
-  {
-   "id": "783318-2026",
-   "title": "Parkeringssystem",
-   "buyer": "Sankt Kors Fastighetsaktiebolag",
-   "city": "LINKÖPING",
-   "region": "",
-   "regions": [],
-   "published": "2026-11-11",
-   "deadline": "",
-   "type": "cn-standard",
-   "cpv": [
-    "48000000",
-    "48217000",
-    "63712400",
-    "72268000"
-   ],
-   "categories": [
-    "IT-tjänster",
-    "Programvara & system",
-    "Resor & logistik"
-   ],
-   "value_sek": 6000000,
-   "url": "https://ted.europa.eu/sv/notice/-/detail/783318-2026",
    "score": 20
   }
  ]
