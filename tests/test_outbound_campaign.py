@@ -144,7 +144,7 @@ class Mallar(unittest.TestCase):
             self.assertEqual(text.count("client_reference_id="), 1, text)
             self.assertEqual(text.count("buy.stripe.com"), 2 if steg == 1 else 1, text)
             self.assertIn("veckobrev.html", text)
-            self.assertEqual(erbj, "grundare")
+            self.assertEqual(erbj, "pro")
         forsta = C.mejl(r, 1, ÖPPNA, date(2026, 12, 5))[1]
         self.assertIn("P.S. Vill du se vilka konkurrenter", forsta)
         self.assertLess(forsta.index(C.STOPPRAD), forsta.index("P.S. Vill du se"))
@@ -156,11 +156,14 @@ class Mallar(unittest.TestCase):
         self.assertEqual(C.ämnesrad({"upphandling": "Släckbil till Räddningstjänsten"}),
                          "Nästa upphandling efter släckbil till Räddningstjänsten?")
 
-    def test_black_week_bara_till_och_med_slutdatum(self):
-        self.assertEqual(C.välj_erbjudande(date(2026, 11, 30))[0], "black_week")
-        self.assertEqual(C.välj_erbjudande(date(2026, 12, 1))[0], "grundare")
-        self.assertEqual(C.välj_erbjudande(date(2026, 11, 25), slutsålda={"black_week"})[0], "grundare")
-        self.assertEqual(C.välj_erbjudande(date(2026, 12, 1), slutsålda={"grundare"})[0], "manad")
+    def test_erbjudandet_ar_live_priserna(self):
+        namn, text, länk = C.välj_erbjudande(date(2026, 12, 27))
+        self.assertEqual(namn, "pro")
+        self.assertIn("14 dagar gratis utan kort", text)
+        self.assertIn("690 kr/mån", text)
+        self.assertNotIn("490 kr/mån, låst", text)
+        self.assertNotIn("990", text)
+        self.assertTrue(länk.startswith("https://buy.stripe.com/"))
 
     def test_uppfoljning_1_visar_verklig_oppen_upphandling(self):
         _, text, _ = C.mejl({**vinnare(), "lead_id": "abc"}, 2, ÖPPNA, date(2026, 12, 5))

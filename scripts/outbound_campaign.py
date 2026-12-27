@@ -76,6 +76,8 @@ LÄNKAR = {
     "black_week_slut": CFG.get("blackWeekEnds", ""),
     "grundare": CFG.get("founderLink") or "https://buy.stripe.com/7sYeVcbwc5ID9j7fOUg7e03",
     "manad": CFG.get("paymentLink", ""),
+    # Pro-länken verifierad mot live-sajten 2026-12-27 (690 kr/mån, 14 dagar gratis utan kort).
+    "pro": CFG.get("proLink") or "https://buy.stripe.com/3cI00idEkef97aZgSYg7e0z",
     "gratis": "https://kommunradar.online/veckobrev.html",
 }
 
@@ -107,29 +109,19 @@ REGISTRET_LANKAR = {
     "Norrbotten": "https://buy.stripe.com/28E4gy0Rygnh1QF9qwg7e0v",
 }
 
-# Priserna är kontrollerade mot Stripe 2026-11-24 (pris-id i HANDOFF.md / stripe_setup.py).
+# Priserna är kontrollerade mot live-sajten 2026-12-27: 14 dagar gratis utan kort,
+# Lokal 290 / Pro 690 / Företag 1 490 kr/mån, ingen moms tillkommer.
 ERBJUDANDEN = {
-    "black_week": ("Black Week t.o.m. {slut}: helt år för 4 900 kr (ord. 7 900 kr). Betalas direkt, "
-                   "ingen provperiod, bara 10 platser. Ingen moms."),
-    "grundare": ("Grundarpris: 490 kr/mån, låst så länge ni är kund. Inget dras de första 7 dagarna "
-                 "och ni kan avsluta när som helst. Ingen moms."),
-    "manad": ("990 kr/mån. Inget dras de första 7 dagarna och ni kan avsluta när som helst. Ingen moms."),
+    "pro": ("14 dagar gratis utan kort. Sedan Pro 690 kr/mån (Lokal 290 kr/mån, "
+            "Företag 1 490 kr/mån). Ingen moms tillkommer och ni kan avsluta när som helst."),
 }
 INGÅR = ("Ingår: ett mejl varje morgon med nya svenska upphandlingar från TED som matchar era "
          "bevakningsord och ert län, med köpare, värde när det finns och sista anbudsdag.")
 
 
 def välj_erbjudande(idag=None, slutsålda=()):
-    """Exakt en primär betallänk: Black Week om den gäller, annars grundarpris, annars månadspris."""
-    idag = idag or date.today()
-    bw_slut = LÄNKAR["black_week_slut"]
-    if (LÄNKAR["black_week"] and bw_slut and idag.isoformat() <= bw_slut
-            and "black_week" not in slutsålda):
-        d = date.fromisoformat(bw_slut)
-        return "black_week", ERBJUDANDEN["black_week"].format(slut=f"{d.day}/{d.month}"), LÄNKAR["black_week"]
-    if LÄNKAR["grundare"] and "grundare" not in slutsålda:
-        return "grundare", ERBJUDANDEN["grundare"], LÄNKAR["grundare"]
-    return "manad", ERBJUDANDEN["manad"], LÄNKAR["manad"]
+    """Exakt en primär betallänk: live-erbjudandet Pro (14 dagar gratis utan kort)."""
+    return "pro", ERBJUDANDEN["pro"], LÄNKAR["pro"]
 
 
 def med_ref(länk, lead_id, steg):

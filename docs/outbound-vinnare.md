@@ -58,8 +58,9 @@ Workflow: `.github/workflows/outbound-vinnare.yml`. Tester: `tests/test_outbound
 | 2 | dag 3 | Kort påminnelse + en verklig öppen upphandling som matchar bransch/län (titel, köpare, sista dag, TED-länk) + samma betallänk |
 | 3 | dag 7 | "Vill ni ha en bevakning på [bransch] i [län]?" Veckobrev eller betallänk, sedan avslutad |
 
-Betallänk (exakt en per mejl): Black Week 4 900 kr/år t.o.m. `blackWeekEnds` i `config.js` och
-så länge platser finns, annars grundarpris 490 kr/mån, annars 990 kr/mån. Alla mejl har
+Betallänk (exakt en per mejl): live-erbjudandet Pro — 14 dagar gratis utan kort, sedan
+690 kr/mån (Lokal 290, Företag 1 490 kr/mån, ingen moms). Priser verifierade mot
+live-sajten 2026-12-27; verifiera igen före varje våg. Sändväg: Brevo (valt 2026-12-27). Alla mejl har
 avsändare, org.nr och adress, varifrån adressen kommer (TED-notisen) med länk till
 integritetspolicyn, raden "Svara STOPP/sluta så får du inget mer", `Reply-To: hej@kommunradar.online`
 och `List-Unsubscribe`.
