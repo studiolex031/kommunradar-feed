@@ -186,6 +186,9 @@ class PatchScriptsTest(unittest.TestCase):
             'assert "checkout_start" not in out and "value:990" not in out', "")
         self.assertNotIn("checkout_start", cleaned)
         self.assertNotIn("value:990", cleaned)
+        # Nuvarande live-gate använder data-checkout (verifierat 2026-12-27);
+        # site_patch ska acceptera den orörd i stället för att exit:a.
+        self.assertIn("'data-checkout' in html", t)
 
     def test_patchar_bevarar_consent(self):
         for rel in ["scripts/demo_patch.py", "scripts/link_app.py",
