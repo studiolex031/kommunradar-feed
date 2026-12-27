@@ -181,11 +181,11 @@ class PatchScriptsTest(unittest.TestCase):
         self.assertIn("CONSENT_SNIPPET", t)
         self.assertIn("kr-consent:s", t)
         self.assertNotIn("GA_SNIPPET", t)
-        self.assertNotIn("checkout_start", t.replace(
+        cleaned = t.replace(
             "checkout_start med stale värde 990 är borttagen", "").replace(
-            'assert "checkout_start" not in out', ""))
-        self.assertNotIn("value:990", t.replace(
-            'assert "value:990" not in out', ""))
+            'assert "checkout_start" not in out and "value:990" not in out', "")
+        self.assertNotIn("checkout_start", cleaned)
+        self.assertNotIn("value:990", cleaned)
 
     def test_patchar_bevarar_consent(self):
         for rel in ["scripts/demo_patch.py", "scripts/link_app.py",
