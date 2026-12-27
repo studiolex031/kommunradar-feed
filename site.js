@@ -32,23 +32,30 @@
   });
 })();
 
-// Mätpunkt B (godkänd 2026-12-19): begin_checkout + client_reference_id=utm_content
+// Mätpunkt B (godkänd 2026-12-19, consent-gated 2026-12-23): begin_checkout +
+// client_reference_id=utm_content — båda bara efter statistik-samtycke.
 // på alla buy.stripe.com-länkar. På startsidan fångar checkout-prefill.js klicket
 // först (capture) och skickar samma händelse + id vidare — den här lyssnaren är
 // skyddsnätet för sidor utan prefill, så händelsen aldrig dubbleras.
 (function () {
+  function statsConsent() {
+    return !!(window.CookieConsent && window.CookieConsent.getChoice() === true);
+  }
   try {
     var c0 = new URLSearchParams(location.search).get('utm_content');
-    if (c0) localStorage.setItem('kr_utm_content', c0);
+    if (c0 && statsConsent()) localStorage.setItem('kr_utm_content', c0);
   } catch (e) {}
   document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function (a) {
     a.addEventListener('click', function () {
       if (window.gtag) gtag('event', 'begin_checkout', { link_url: a.href });
       // bär postens identitet till Stripe för paid-koppling:
       try {
-        var u = new URL(a.href);
-        var c = new URLSearchParams(location.search).get('utm_content');
-        if (c) { u.searchParams.set('client_reference_id', c); a.href = u.toString(); }
+        /* client_reference_id only after statistics consent (Paket A). */
+        if (statsConsent()) {
+          var u = new URL(a.href);
+          var c = new URLSearchParams(location.search).get('utm_content') || localStorage.getItem('kr_utm_content');
+          if (c) { u.searchParams.set('client_reference_id', c); a.href = u.toString(); }
+        }
       } catch (e) {}
     });
   });

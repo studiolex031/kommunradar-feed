@@ -10,24 +10,18 @@
 <meta property="og:url" content="https://kommunradar.online/veckobrev.html">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&display=swap" rel="stylesheet">
 <script src="config.js"></script>
-<!--ga:s-->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-64NBW3KQKJ"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-64NBW3KQKJ');</script>
-<!--ga:e-->
 <style>
 :root{--ink:#070b18;--ink2:#0e1530;--line:#ffffff1a;--mut:#9aa6c4;--txt:#f4f6fb;--y:#fbbf24;--o:#fb7185;--c:#22d3ee}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--txt);font:16px/1.5 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--ink);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
 a{color:inherit}.w{max-width:1080px;margin:auto;padding:0 16px}
 .glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(55rem 35rem at 90% -10%,#6366f155,transparent),radial-gradient(45rem 30rem at -10% 25%,#22d3ee33,transparent)}
 header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;position:relative;gap:12px}
 .logo{display:flex;gap:10px;align-items:center;font-weight:900;letter-spacing:-.02em;font-size:19px;text-decoration:none}
 .radar{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 0deg,#22d3ee00 0 270deg,#22d3ee 360deg),#0e1530;border:2px solid #22d3ee66;animation:spin 3s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:16px 24px;font:800 17px/1 "Inter Tight",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:16px 24px;font:800 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}.y{background:var(--y);color:#111;box-shadow:0 10px 40px #fbbf2455}.g{border:1px solid var(--line);color:var(--txt);background:#ffffff08}
 .sm{padding:10px 16px;font-size:14px;border-radius:10px}
 .hero{position:relative;padding:36px 0 20px;text-align:center}
@@ -36,8 +30,8 @@ h1{font-size:clamp(38px,6.5vw,76px);line-height:.98;letter-spacing:-.045em;margi
 .num{background:linear-gradient(90deg,var(--y),var(--o),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(17px,2vw,20px);color:#c7d0e6;max-width:680px;margin:18px auto 0}
 .form{max-width:720px;margin:30px auto 0;background:#ffffff0d;border:1px solid #ffffff26;border-radius:22px;padding:10px;display:flex;gap:8px;box-shadow:0 30px 80px #0008}
-.form input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:600 18px "Inter Tight",system-ui,sans-serif;padding:12px 14px}
-.form select{background:#0e1530;color:#fff;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:600 15px "Inter Tight",system-ui,sans-serif;max-width:34%}
+.form input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:600 18px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px 14px}
+.form select{background:#0e1530;color:#fff;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:34%}
 .note{color:var(--mut);font-size:14px;margin-top:12px}.note b{color:#fff}
 .live{margin-top:18px;color:#a5f3fc;font-weight:700;min-height:24px}
 section{padding:70px 0;position:relative}
@@ -60,7 +54,8 @@ details{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin
 footer{color:var(--mut);font-size:13px;padding:30px 0 60px;border-top:1px solid var(--line)}footer a{color:#dbe3f5}
 @media(max-width:760px){.form{flex-wrap:wrap}.form select{max-width:none;flex:1;padding:12px}.form .btn{width:100%}.cols{grid-template-columns:1fr}.hide-m{display:none}}
 @media(prefers-reduced-motion:reduce){.radar{animation:none}}
-</style></head><body>
+</style><!--kr-consent:s--><script>window.__CONSENT_CONFIG__={cookieName:'kr_cookie_consent',gaId:'G-64NBW3KQKJ',brand:'Kommunradar',policyUrl:'/integritet.html',theme:'kommunradar'};</script><script src="/media/cookie-consent.js"></script><!--kr-consent:e-->
+</head><body>
 <!--jul:s-->
 <style>/*jul2026*/
 .kr-julband{background:linear-gradient(90deg,#5c0f16,#8f1d27 30%,#b8860b 50%,#8f1d27 70%,#5c0f16);color:#fff7e0;text-align:center;padding:9px 14px;font-weight:700;letter-spacing:.02em;position:relative;z-index:50;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}

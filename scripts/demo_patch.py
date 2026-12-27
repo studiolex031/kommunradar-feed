@@ -143,6 +143,8 @@ def main() -> None:
     assert not _re.search(r"(?<!1 )(?<!\d)490 kr", out.split("<!--jul-doors:s-->")[1].split("<!--jul-doors:e-->")[0])
     assert "Från 290 kr/mån efter provperioden" in out
     assert out.count("<!--pp:s-->") == html.count("<!--pp:s-->"), "Prismarkörer rörda!"
+    assert out.count("<!--kr-consent:s-->") == html.count("<!--kr-consent:s-->"), "Consent-blocket rört!"
+    assert out.count("cookie-consent.js") == html.count("cookie-consent.js"), "Consent-skriptet rört!"
     assert out.count('<section id="pris">') == html.count('<section id="pris">'), "Prissektionen rörd!"
     for stale in ("7 dagar gratis", "990 kr"):
         assert out.count(stale) <= html.count(stale), "Stale erbjudande infört: " + stale

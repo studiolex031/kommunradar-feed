@@ -10,21 +10,19 @@
 <meta property="og:url" content="https://kommunradar.online/">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
 .checkout-note{margin:14px auto 0;max-width:460px;padding:12px 14px;border:1px solid #22d3ee55;border-radius:12px;background:#22d3ee10;color:#c7d0e6;font-size:13px;line-height:1.55;text-align:left}
 :root{--ink:#070b18;--ink2:#0e1530;--line:#ffffff1a;--mut:#9aa6c4;--txt:#f4f6fb;--y:#fbbf24;--o:#fb7185;--c:#22d3ee;--b:#6366f1}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--txt);font:16px/1.5 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--ink);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
 a{color:inherit}.w{max-width:1180px;margin:auto;padding:0 18px}
 .glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(55rem 35rem at 90% -10%,#6366f155,transparent),radial-gradient(45rem 30rem at -10% 25%,#22d3ee33,transparent),radial-gradient(40rem 30rem at 50% 120%,#fbbf2422,transparent)}
 header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;position:relative}
 .logo{display:flex;gap:10px;align-items:center;font-weight:900;letter-spacing:-.02em;font-size:19px;text-decoration:none}
 .radar{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 0deg,#22d3ee00 0 270deg,#22d3ee 360deg),#0e1530;border:2px solid #22d3ee66;animation:spin 3s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:16px 24px;font:800 17px/1 "Inter Tight",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:16px 24px;font:800 17px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px)}.y{background:var(--y);color:#111;box-shadow:0 10px 40px #fbbf2455}.g{border:1px solid var(--line);color:var(--txt);background:#ffffff08}
 .sm{padding:10px 16px;font-size:14px;border-radius:10px}
 .hero{position:relative;padding:40px 0 30px;text-align:center}
@@ -34,10 +32,10 @@ h1{font-size:clamp(42px,7.5vw,92px);line-height:.95;letter-spacing:-.045em;margi
 .num{background:linear-gradient(90deg,var(--y),var(--o),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(17px,2vw,21px);color:#c7d0e6;max-width:720px;margin:20px auto 0}
 .search{max-width:760px;margin:34px auto 0;background:#ffffff0d;border:1px solid #ffffff26;border-radius:22px;padding:10px;display:flex;gap:8px;box-shadow:0 30px 80px #0008}
-.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:600 19px "Inter Tight",system-ui,sans-serif;padding:12px 14px}
-.search select{background:#0e1530;color:#fff;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:600 15px "Inter Tight",system-ui,sans-serif;max-width:38%}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:600 19px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px 14px}
+.search select{background:#0e1530;color:#fff;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:38%}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px auto 0;max-width:900px}
-.chip{border:1px solid var(--line);background:#ffffff08;color:#dbe3f5;border-radius:99px;padding:8px 13px;font:600 13px "Inter Tight",system-ui,sans-serif;cursor:pointer}
+.chip{border:1px solid var(--line);background:#ffffff08;color:#dbe3f5;border-radius:99px;padding:8px 13px;font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
 .chip:hover,.chip.on{background:var(--y);color:#111;border-color:var(--y)}
 .res{max-width:900px;margin:26px auto 0;text-align:left;position:relative}
 .rhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:10px;gap:10px;flex-wrap:wrap}
@@ -56,7 +54,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.04em;margin:0;f
 .stat{border:1px solid var(--line);border-radius:20px;padding:22px;background:#ffffff06}.stat b{display:block;font-size:38px;font-weight:900;letter-spacing:-.03em}.stat span{color:var(--mut)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
 .step{border:1px solid var(--line);border-radius:24px;padding:28px;background:#ffffff06;position:relative;overflow:hidden}
-.step i{position:absolute;right:-6px;top:-30px;font:900 120px/1 "Inter Tight",system-ui,sans-serif;color:#ffffff08;font-style:normal}
+.step i{position:absolute;right:-6px;top:-30px;font:900 120px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#ffffff08;font-style:normal}
 .step h3{font-size:24px;margin:14px 0 6px}.step p{color:var(--mut);margin:0}
 .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--y);color:#111;font-weight:900;font-size:22px}
 .mail{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -78,7 +76,8 @@ footer a{color:#dbe3f5}
 .sticky .btn{width:100%;justify-content:center}
 @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.steps,.mail{grid-template-columns:1fr}.search{flex-wrap:wrap}.search select{max-width:none;flex:1;padding:12px}.search .btn{width:100%;justify-content:center}.sticky{display:block}.hide-m{display:none}.card{grid-template-columns:1fr}.val{text-align:left}}
 @media(prefers-reduced-motion:reduce){.radar,.dot{animation:none}}
-</style></head><body><div class="glow"></div>
+</style><!--kr-consent:s--><script>window.__CONSENT_CONFIG__={cookieName:'kr_cookie_consent',gaId:'G-64NBW3KQKJ',brand:'Kommunradar',policyUrl:'/integritet.html',theme:'kommunradar'};</script><script src="/media/cookie-consent.js"></script><!--kr-consent:e-->
+</head><body><div class="glow"></div>
 <div class="w">
 <header><a class="logo" href="#"><span class="radar"></span>KOMMUNRADAR</a><a class="btn y sm hide-m" data-buy href="#pris">Starta bevakning</a></header>
 
@@ -122,13 +121,13 @@ footer a{color:#dbe3f5}
 
 <section id="pris">
   <h2 style="text-align:center">Välj nivå. Samma affärer.</h2>
-  <p class="sub" style="text-align:center;margin:12px auto 0">7 dagar gratis. Ingen bindningstid. Säg upp när du vill.</p>
+  <p class="sub" style="text-align:center;margin:12px auto 0">14 dagar gratis utan kort. Ingen bindningstid. Säg upp när du vill.</p>
   <div class="tiers">
     <div class="tier"><h3>Lokal</h3><div class="amt">290 kr<small> /mån</small></div><p>Bevaka en kommun. Rätt start för dig som vill testa värdet.</p><a class="btn g" href="https://buy.stripe.com/eVq3cu6bS4Ezdzn328g7e0y">Välj Lokal</a></div>
     <div class="tier pop"><h3>Pro · populär</h3><div class="amt">690 kr<small> /mån</small></div><p>Flera kommuner, fler ämnen och hela upphandlingsflödet.</p><a class="btn y" href="https://buy.stripe.com/3cI00idEkef97aZgSYg7e0z">Välj Pro</a></div>
     <div class="tier"><h3>Företag</h3><div class="amt">1 490 kr<small> /mån</small></div><p>Hela Sverige, för team som följer många kommuner.</p><a class="btn g" href="https://buy.stripe.com/7sY5kC43K7QL7aZ8msg7e0A">Välj Företag</a></div>
   </div>
-  <div class="checkout-note" id="checkout-note" style="text-align:center">0 kr idag. Kort anges i kassan, första dragningen efter 7 dagar. Vill du bara följa med? <a href="veckobrev.html">Gratis veckobrev – inget kort</a>.</div>
+  <div class="checkout-note" id="checkout-note" style="text-align:center">0 kr idag. Inget kort krävs, första dragningen efter 14 dagar om du fortsätter. Vill du bara följa med? <a href="veckobrev.html">Gratis veckobrev – inget kort</a>.</div>
 </section>
 
 <section>
@@ -149,7 +148,7 @@ footer a{color:#dbe3f5}
 </div>
 <div style="margin-top:14px">Data från TED (ted.europa.eu), EU:s officiella upphandlingsdatabas. Kommunradar är inte en myndighet och är inte ansluten till EU eller Upphandlingsmyndigheten.</div></footer>
 </div>
-<div class="sticky"><a class="btn y" data-buy href="#">Testa 7 dagar gratis – från 290 kr/mån →</a></div>
+<div class="sticky"><a class="btn y" data-buy href="#">Testa 14 dagar gratis utan kort – från 290 kr/mån →</a></div>
 
 <script>
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -159,8 +158,8 @@ const CHECKOUT_API_URL = CFG.checkoutApiUrl || '/api/create-checkout-session';
 window.__krPageLoadedAt = Date.now();
 const checkoutNote = $('checkout-note');
 if(checkoutNote)checkoutNote.textContent = CHECKOUT_API_ENABLED
-  ? '0 kr idag. Betalningsmetod och faktureringsadress krävs för att starta provperioden. Efter 7 dagar kostar tjänsten enligt vald nivå om du inte säger upp innan dess. Dina valda bevakningsord och län följer med automatiskt till kassan.'
-  : '0 kr idag. Betalningsmetod och faktureringsadress krävs för att starta provperioden. Efter 7 dagar kostar tjänsten enligt vald nivå om du inte säger upp innan dess. Ange dina bevakningsord och välj län i Stripe-kassan.';
+  ? '0 kr idag. Inget kort krävs för att starta provperioden. Efter 14 dagar kostar tjänsten enligt vald nivå om du inte säger upp innan dess. Dina valda bevakningsord och län följer med automatiskt till kassan.'
+  : '0 kr idag. Inget kort krävs för att starta provperioden. Efter 14 dagar kostar tjänsten enligt vald nivå om du inte säger upp innan dess. Ange dina bevakningsord och välj län i Stripe-kassan.';
 const fmt=n=>n.toLocaleString('sv-SE');
 const mkr=v=>!v?'':v>=1e9?(v/1e9).toFixed(1).replace('.',',')+' mdr kr':v>=1e6?Math.round(v/1e6)+' mkr':Math.round(v/1e3)+' tkr';
 const days=d=>{if(!d)return null;const x=Math.ceil((new Date(d)-new Date())/864e5);return x};
