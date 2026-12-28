@@ -1,4 +1,6 @@
 /* Kommunradar – skicka med det besökaren redan skrivit till Stripe-kassan.
+ * Paket A-version: prefill i sessionStorage (24 h), UTM/client_reference_id
+ * lagras och skickas bara efter statistik-samtycke.
  *
  * När någon klickar på en köpknapp (en buy.stripe.com-länk, [data-buy], [data-checkout] eller
  * "Få alla i mejlen – gratis") tar vi bevakningsord, län och e-post som redan finns på sidan –
