@@ -213,6 +213,9 @@ class PatchScriptsTest(unittest.TestCase):
         for rel in GA_PAGES + NO_GA_PAGES:
             self.assertIn("/media/cookie-consent.js", read(rel), rel)
         self.assertIn("/media/cookie-consent.js", read("atlas/scripts/build.py"))
+        # f-string-mallen: JS-objektets klamrar måste vara dubblerade,
+        # annars NameError vid atlasbygget (upptäckt 2026-12-28).
+        self.assertIn("{{cookieName:", read("atlas/scripts/build.py"))
         self.assertIn("/media/cookie-consent.js", read("scripts/site_patch.py"))
 
 

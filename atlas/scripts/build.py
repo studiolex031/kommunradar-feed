@@ -247,7 +247,7 @@ def page(path, title, desc, crumbs, body, dataset=None):
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{esc(url)}"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
 <meta name="theme-color" content="#070b18"><link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="{BASE}/atlas.css">
-<script type="application/ld+json">{ld_json}</script><!--kr-consent:s--><script>window.__CONSENT_CONFIG__={cookieName:'kr_cookie_consent',gaId:'',brand:'Kommunradar',policyUrl:'/integritet.html',theme:'kommunradar'};</script><script src="/media/cookie-consent.js"></script><!--kr-consent:e--></head>
+<script type="application/ld+json">{ld_json}</script><!--kr-consent:s--><script>window.__CONSENT_CONFIG__={{cookieName:'kr_cookie_consent',gaId:'',brand:'Kommunradar',policyUrl:'/integritet.html',theme:'kommunradar'}};</script><script src="/media/cookie-consent.js"></script><!--kr-consent:e--></head>
 <body><!--jul:s--><div class="kr-julband"><span class="kr-star">✦</span> God jul från Kommunradar och Anbudsatlasen — 14 dagar gratis utan kort, från 290 kr/mån. Ingen moms tillkommer. <span class="kr-star">✦</span></div><div class="kr-snow" id="kr-snow" aria-hidden="true"></div><!--jul:e--><div class="w"><header><a class="logo" href="/"><span class="radar"></span>KOMMUNRADAR</a><a class="btn" href="/#pris">Prova 14 dagar gratis utan kort</a></header>
 <nav class="crumbs" aria-label="Brödsmulor">{crumb_html}</nav>
 <main>{body}
