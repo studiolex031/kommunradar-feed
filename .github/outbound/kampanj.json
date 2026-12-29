@@ -41,6 +41,9 @@
   "2026-12-28": {
    "steg2": 7,
    "steg3": 3
+  },
+  "2026-12-29": {
+   "steg1": 10
   }
  },
  "leads": {
@@ -122,6 +125,21 @@
    "stop_reason": "sekvensen klar",
    "target_reason": "personlig kontaktadress angiven för vinnaren i TED 841477-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Resor & logistik; 1 anbud i upphandlingen",
    "ted": "841477-2026",
+   "template_version": "v1-2026-11-24"
+  },
+  "10638721f3376828": {
+   "cpv": "33000000",
+   "dh": "1df595cedec6",
+   "erbjudande": "pro",
+   "followup1_at": "",
+   "followup2_at": "",
+   "kategori": "Medicinteknik & läkemedel",
+   "lan": "Östergötland",
+   "lead_id": "10638721f3376828",
+   "sent_at": "2026-12-29T07:30:00",
+   "status": "active",
+   "target_reason": "personlig kontaktadress angiven för vinnaren i TED 905399-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Medicinteknik & läkemedel; 1 anbud i upphandlingen",
+   "ted": "905399-2026",
    "template_version": "v1-2026-11-24"
   },
   "182e7c1fa638afb0": {
@@ -344,6 +362,36 @@
    "stop_reason": "sekvensen klar",
    "target_reason": "personlig kontaktadress angiven för vinnaren i TED 834283-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Säkerhet & räddning; 1 anbud i upphandlingen",
    "ted": "834283-2026",
+   "template_version": "v1-2026-11-24"
+  },
+  "4c7178b0b8345c50": {
+   "cpv": "44200000",
+   "dh": "70891e5b20b3",
+   "erbjudande": "pro",
+   "followup1_at": "",
+   "followup2_at": "",
+   "kategori": "Byggmaterial",
+   "lan": "Örebro",
+   "lead_id": "4c7178b0b8345c50",
+   "sent_at": "2026-12-29T07:48:27",
+   "status": "active",
+   "target_reason": "personlig kontaktadress angiven för vinnaren i TED 904414-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Byggmaterial; 1 anbud i upphandlingen",
+   "ted": "904414-2026",
+   "template_version": "v1-2026-11-24"
+  },
+  "4e61d0a43be4cd52": {
+   "cpv": "03000000",
+   "dh": "07e2f9ac02d1",
+   "erbjudande": "pro",
+   "followup1_at": "",
+   "followup2_at": "",
+   "kategori": "Jordbruk & skog",
+   "lan": "Västra Götaland",
+   "lead_id": "4e61d0a43be4cd52",
+   "sent_at": "2026-12-29T07:35:19",
+   "status": "active",
+   "target_reason": "personlig kontaktadress angiven för vinnaren i TED 905327-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Jordbruk & skog; 2 anbud i upphandlingen",
+   "ted": "905327-2026",
    "template_version": "v1-2026-11-24"
   },
   "55c7c4046229971d": {
@@ -583,6 +631,21 @@
    "ted": "825178-2026",
    "template_version": "v1-2026-11-24"
   },
+  "901be184e8e55fe5": {
+   "cpv": "79540000",
+   "dh": "de02227326a0",
+   "erbjudande": "pro",
+   "followup1_at": "",
+   "followup2_at": "",
+   "kategori": "Företagstjänster",
+   "lan": "Jönköping",
+   "lead_id": "901be184e8e55fe5",
+   "sent_at": "2026-12-29T07:40:56",
+   "status": "active",
+   "target_reason": "personlig kontaktadress angiven för vinnaren i TED 905400-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Företagstjänster; 3 anbud i upphandlingen",
+   "ted": "905400-2026",
+   "template_version": "v1-2026-11-24"
+  },
   "90b51f3b94fee76c": {
    "cpv": "48329000",
    "dh": "79a0ef0d7f95",
@@ -597,6 +660,21 @@
    "stop_reason": "sekvensen klar",
    "target_reason": "personlig kontaktadress angiven för vinnaren i TED 834695-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Programvara & system; 1 anbud i upphandlingen",
    "ted": "834695-2026",
+   "template_version": "v1-2026-11-24"
+  },
+  "91f76764b8525df4": {
+   "cpv": "72000000",
+   "dh": "e4622dd1b031",
+   "erbjudande": "pro",
+   "followup1_at": "",
+   "followup2_at": "",
+   "kategori": "IT-tjänster",
+   "lan": "Västra Götaland",
+   "lead_id": "91f76764b8525df4",
+   "sent_at": "2026-12-29T07:44:05",
+   "status": "active",
+   "target_reason": "personlig kontaktadress angiven för vinnaren i TED 905189-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch IT-tjänster; 6 anbud i upphandlingen",
+   "ted": "905189-2026",
    "template_version": "v1-2026-11-24"
   },
   "9420117cdf5f640d": {
@@ -645,6 +723,21 @@
    "stop_reason": "sekvensen klar",
    "target_reason": "personlig kontaktadress angiven för vinnaren i TED 837652-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Medicinteknik & läkemedel; 1 anbud i upphandlingen",
    "ted": "837652-2026",
+   "template_version": "v1-2026-11-24"
+  },
+  "9c2a167571d41b92": {
+   "cpv": "90000000",
+   "dh": "da3b491aea1b",
+   "erbjudande": "pro",
+   "followup1_at": "",
+   "followup2_at": "",
+   "kategori": "Avfall, städ & miljö",
+   "lan": "Skåne",
+   "lead_id": "9c2a167571d41b92",
+   "sent_at": "2026-12-29T07:46:31",
+   "status": "active",
+   "target_reason": "personlig kontaktadress angiven för vinnaren i TED 906007-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Avfall, städ & miljö; 10 anbud i upphandlingen",
+   "ted": "906007-2026",
    "template_version": "v1-2026-11-24"
   },
   "9d09f268c3a1f081": {
@@ -724,6 +817,21 @@
    "status": "active",
    "target_reason": "personlig kontaktadress angiven för vinnaren i TED 857988-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch IT-tjänster; 2 anbud i upphandlingen",
    "ted": "857988-2026",
+   "template_version": "v1-2026-11-24"
+  },
+  "ab2fe942506d872e": {
+   "cpv": "38430000",
+   "dh": "a6b4ad74772d",
+   "erbjudande": "pro",
+   "followup1_at": "",
+   "followup2_at": "",
+   "kategori": "Labb & mätinstrument",
+   "lan": "Västra Götaland",
+   "lead_id": "ab2fe942506d872e",
+   "sent_at": "2026-12-29T07:38:05",
+   "status": "active",
+   "target_reason": "personlig kontaktadress angiven för vinnaren i TED 905534-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Labb & mätinstrument; 2 anbud i upphandlingen",
+   "ted": "905534-2026",
    "template_version": "v1-2026-11-24"
   },
   "ad2a9f85cec50298": {
@@ -918,6 +1026,21 @@
    "ted": "833354-2026",
    "template_version": "v1-2026-11-24"
   },
+  "cb78ce76820f0fb9": {
+   "cpv": "15000000",
+   "dh": "4886e2fed7fd",
+   "erbjudande": "pro",
+   "followup1_at": "",
+   "followup2_at": "",
+   "kategori": "Livsmedel",
+   "lan": "Västra Götaland",
+   "lead_id": "cb78ce76820f0fb9",
+   "sent_at": "2026-12-29T07:31:30",
+   "status": "active",
+   "target_reason": "personlig kontaktadress angiven för vinnaren i TED 907250-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Livsmedel; 1 anbud i upphandlingen",
+   "ted": "907250-2026",
+   "template_version": "v1-2026-11-24"
+  },
   "cecee14cbbf144cd": {
    "cpv": "90911300",
    "dh": "6283332cf912",
@@ -1062,6 +1185,21 @@
    "ted": "837947-2026",
    "template_version": "v1-2026-11-24"
   },
+  "fa09fd315a5c73cd": {
+   "cpv": "03000000",
+   "dh": "e046431cc5ab",
+   "erbjudande": "pro",
+   "followup1_at": "",
+   "followup2_at": "",
+   "kategori": "Jordbruk & skog",
+   "lan": "Västra Götaland",
+   "lead_id": "fa09fd315a5c73cd",
+   "sent_at": "2026-12-29T07:32:33",
+   "status": "active",
+   "target_reason": "personlig kontaktadress angiven för vinnaren i TED 905327-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Jordbruk & skog; 2 anbud i upphandlingen",
+   "ted": "905327-2026",
+   "template_version": "v1-2026-11-24"
+  },
   "fbf2eee598a62ec6": {
    "cpv": "39160000",
    "dh": "c9b8634a33eb",
@@ -1091,6 +1229,21 @@
    "stop_reason": "sekvensen klar",
    "target_reason": "personlig kontaktadress angiven för vinnaren i TED 838997-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Arkitekt- & teknikkonsult; 3 anbud i upphandlingen",
    "ted": "838997-2026",
+   "template_version": "v1-2026-11-24"
+  },
+  "fd31b0a17a3f4611": {
+   "cpv": "50000000",
+   "dh": "20ef9fbe6d45",
+   "erbjudande": "pro",
+   "followup1_at": "",
+   "followup2_at": "",
+   "kategori": "Service & underhåll",
+   "lan": "Östergötland",
+   "lead_id": "fd31b0a17a3f4611",
+   "sent_at": "2026-12-29T07:42:55",
+   "status": "active",
+   "target_reason": "personlig kontaktadress angiven för vinnaren i TED 906357-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch Service & underhåll; 4 anbud i upphandlingen",
+   "ted": "906357-2026",
    "template_version": "v1-2026-11-24"
   },
   "feb9d6021089206e": {
