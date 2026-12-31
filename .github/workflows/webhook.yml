@@ -1,0 +1,139 @@
+name: stripe-webhook
+# Fas 0+1: säkring (backup-artifact) + PHP-webhook på Simply, parallellt med Render.
+# Publicerar BARA api/stripe-webhook.php (+ config utanför public_html och en
+# .htaccess-spärr för fallback-filerna i api/). Rör ALDRIG index.html, konto,
+# checkout eller Render-webhooken. Stripe-endpointen skapas separat i Stripe
+# Dashboard och pekar hit först när health visar secret_configured:true.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "api/stripe-webhook.php"
+      - "tests/test_webhook.php"
+      - ".github/workflows/webhook.yml"
+  workflow_dispatch:
+permissions: {contents: read}
+# Samma grupp som checkout/pricing: de patchar live-sidan och api/.htaccess,
+# så webhook-deployen ska aldrig köra samtidigt som dem.
+concurrency: {group: site-index, cancel-in-progress: false}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}  # tomt = testa + säkra, men publicera inte
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testa
+        run: |
+          php -v | head -1
+          if ! php -m | grep -qi '^pdo_sqlite$'; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq php-sqlite3
+          fi
+          php -l api/stripe-webhook.php
+          php tests/test_webhook.php
+      - name: "Fas 0 – säkring av live före deploy"
+        run: |
+          set -uo pipefail
+          mkdir -p backup
+          manifest=backup/manifest.txt
+          echo "Kommunradar backup före webhook-deploy" > "$manifest"
+          echo "Tid (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$manifest"
+          echo "GitHub run: $GITHUB_RUN_ID ($GITHUB_SHA)" >> "$manifest"
+          fetch() {
+            # fetch <url> <fil> <krävd:1/0>
+            code=$(curl -sS -o "backup/$2" -w '%{http_code}' "$1?n=$GITHUB_RUN_ID" || echo "000")
+            echo "$1 -> HTTP $code (backup/$2)" >> "$manifest"
+            if [ "$code" != "200" ]; then
+              rm -f "backup/$2"
+              if [ "$3" = "1" ]; then
+                echo "::error::Säkringen misslyckades: $1 svarade $code – deployen avbryts."
+                exit 1
+              fi
+              echo "  (inte nåbar, sparas inte – väntat för t.ex. .htaccess)" >> "$manifest"
+            fi
+          }
+          fetch "https://kommunradar.online/index.html" index.html 1
+          fetch "https://kommunradar.online/.htaccess" htaccess.txt 0
+          fetch "https://kommunradar.online/konto/?health=1" konto-health.json 1
+          fetch "https://kommunradar.online/api/checkout.php?health=1" checkout-health.json 1
+          (cd backup && sha256sum -- * > sha256sums.txt) || true
+          cat "$manifest"
+      - name: Spara säkringen som artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kommunradar-backup-fore-webhook
+          path: backup/
+          retention-days: 14
+      - name: Publicera webhook på Simply
+        if: ${{ env.FTP_SERVER != '' }}
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq lftp
+          umask 077; mkdir -p private
+          trap 'rm -rf private' EXIT
+          root="$(dirname "${FTP_DIR%/}")"; [ "$root" = "." ] && root="" || root="$root/"
+          lftp_open="set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 3; \
+            open --env-password -u \"$FTP_USERNAME\" \"$FTP_SERVER\";"
+          # 1) .htaccess-spärr för fallback-filerna FÖRE något annat laddas upp.
+          #    Befintlig api/.htaccess (t.ex. checkout-nyckelns spärr) bevaras och
+          #    kompletteras bara om vår regel saknas – den skrivs aldrig över blint.
+          lftp -c "$lftp_open get ${FTP_DIR}api/.htaccess -o private/api.htaccess" || true
+          [ -f private/api.htaccess ] || : > private/api.htaccess
+          if ! grep -q 'kommunradar-webhook' private/api.htaccess; then
+            printf '\n# kommunradar-webhook: fallback-config och databas ska aldrig nås via webben\n<FilesMatch "^\\.webhook-(config\\.php|events\\.sqlite.*)$">\n  Require all denied\n</FilesMatch>\n' >> private/api.htaccess
+          fi
+          # 2) Spärr + webhook-fil. Inget annat på sajten rörs.
+          lftp -c "$lftp_open \
+            mkdir -pf ${FTP_DIR}api; \
+            put private/api.htaccess -o ${FTP_DIR}api/.htaccess; \
+            put api/stripe-webhook.php -o ${FTP_DIR}api/stripe-webhook.php"
+          # 3) Hemligheten utanför public_html – bara om secret finns och är whsec_-format.
+          if [[ "${STRIPE_WEBHOOK_SECRET:-}" =~ ^whsec_[A-Za-z0-9_-]{8,}$ ]]; then
+            printf "<?php\nreturn ['webhook_secret' => '%s'];\n" "$STRIPE_WEBHOOK_SECRET" > private/webhook-config.php
+            lftp -c "$lftp_open \
+              mkdir -pf ${root}kommunradar-private; \
+              put private/webhook-config.php -o ${root}kommunradar-private/webhook-config.php"
+            sleep 3
+            if ! curl -fsS "https://kommunradar.online/api/stripe-webhook.php?health=1" | grep -q '"secret_configured":true'; then
+              echo "Config utanför public_html kunde inte läsas – lägger fallback i api/ bakom .htaccess-spärren."
+              lftp -c "$lftp_open put private/webhook-config.php -o ${FTP_DIR}api/.webhook-config.php"
+            fi
+          else
+            echo "::warning::STRIPE_WEBHOOK_SECRET saknas eller har fel format – webhook-filen är deployad UTAN config. Health visar secret_configured:false och POST ger 503 tills hemligheten lagts som GitHub-secret och workflowet körts om. Skapa INGEN Stripe-endpoint mot den ännu."
+          fi
+      - name: Kontrollera webhook (och att konto/checkout är orörda)
+        if: ${{ env.FTP_SERVER != '' }}
+        env:
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+        run: |
+          set -euo pipefail
+          sleep 3
+          curl -fsS "https://kommunradar.online/api/stripe-webhook.php?health=1" | tee health.json; echo
+          grep -q '"ok":true' health.json || { echo "::error::webhook health ok är inte true (sqlite?)"; exit 1; }
+          grep -q '"sqlite":true' health.json || { echo "::error::PHP saknar fungerande pdo_sqlite på Simply – se README, plan B behövs"; exit 1; }
+          # POST utan signatur får ALDRIG ge 200: 400 med config, 503 utan.
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST --data '{}' \
+            -H 'Content-Type: application/json' "https://kommunradar.online/api/stripe-webhook.php")
+          echo "POST utan signatur -> $code"
+          if [[ "${STRIPE_WEBHOOK_SECRET:-}" =~ ^whsec_[A-Za-z0-9_-]{8,}$ ]]; then
+            [ "$code" = "400" ] || { echo "::error::förväntade 400 med konfigurerad secret, fick $code"; exit 1; }
+            grep -q '"secret_configured":true' health.json || { echo "::error::secret finns men health visar secret_configured:false"; exit 1; }
+          else
+            [ "$code" = "503" ] || { echo "::error::förväntade 503 utan secret, fick $code"; exit 1; }
+          fi
+          # Config/databas får aldrig nås direkt via webben.
+          for u in "api/.webhook-config.php" "api/.webhook-events.sqlite" "kommunradar-private/webhook-config.php"; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "https://kommunradar.online/$u")
+            echo "$u direkt -> $code"
+            [ "$code" != "200" ] || { echo "::error::$u är nåbar via webben"; exit 1; }
+          done
+          # Regression: befintliga PHP-delar ska svara som före deployen.
+          curl -fsS "https://kommunradar.online/konto/?health=1" | grep -q '"ok":true' \
+            && echo "konto health: ok" || { echo "::error::konto health bröts av deployen"; exit 1; }
+          curl -fsS "https://kommunradar.online/api/checkout.php?health=1" | grep -q '"ok":true' \
+            && echo "checkout health: ok" || { echo "::error::checkout health bröts av deployen"; exit 1; }
