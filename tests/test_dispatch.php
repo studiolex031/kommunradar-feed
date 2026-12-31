@@ -99,6 +99,43 @@ $before = count($calls);
 [$s] = krd_process([], 'Bearer test-secret-value', $config, '/nonexistent-dir-xyz/db.sqlite', $okTransport, $tuesday);
 check('DB-fel => 500 utan dispatch', $s === 500 && count($calls) === $before);
 
+// CLI-läge (Simply-cron): lokal exekvering utan Bearer, via subprocess.
+$dispatchPhp = dirname(__DIR__) . '/api/dispatch.php';
+$cliConfig = sys_get_temp_dir() . '/krd-cli-config-' . bin2hex(random_bytes(4)) . '.php';
+$cliDb = sys_get_temp_dir() . '/krd-cli-' . bin2hex(random_bytes(4)) . '.sqlite';
+file_put_contents($cliConfig, "<?php return ['cron_secret' => 'cli-test-secret', 'gh_token' => 'cli-test-token'];");
+$runCli = function (array $args, array $env) use ($dispatchPhp): array {
+    $cmd = 'env ' . implode(' ', array_map(
+        fn ($k, $v) => escapeshellarg("$k=$v"),
+        array_keys($env),
+        array_values($env)
+    )) . ' ' . escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($dispatchPhp)
+        . ($args ? ' ' . implode(' ', array_map('escapeshellarg', $args)) : '') . ' 2>/dev/null';
+    exec($cmd, $out, $code);
+    return [$code, json_decode(implode("\n", $out), true)];
+};
+
+[$code, $p] = $runCli(['--dry-run'], ['KRD_CONFIG_PATH' => $cliConfig, 'KRD_DB_PATH' => $cliDb]);
+check('CLI --dry-run exit 0 + dry_run-lista', $code === 0 && ($p['dry_run'] ?? false) === true
+    && !empty($p['workflows']));
+check('CLI --dry-run dispatchar inget (ingen state-db)', !file_exists($cliDb));
+[$code, $p] = $runCli(['--dry-run', '--force'], ['KRD_CONFIG_PATH' => $cliConfig, 'KRD_DB_PATH' => $cliDb]);
+check('CLI --dry-run --force exit 0, fortfarande inget dispatchat', $code === 0 && !file_exists($cliDb));
+[$code, $p] = $runCli([], ['KRD_CONFIG_PATH' => '/nonexistent-krd-config.php', 'KRD_DB_PATH' => $cliDb]);
+check('CLI utan config exit 1', $code === 1 && ($p['error'] ?? '') === 'github_token_not_configured');
+[$code] = $runCli(['--dry-run'], ['KRD_CONFIG_PATH' => '/nonexistent-krd-config.php', 'KRD_DB_PATH' => $cliDb]);
+check('CLI --dry-run utan config exit 1', $code === 1);
+[$code] = $runCli(['--bogus'], ['KRD_CONFIG_PATH' => $cliConfig, 'KRD_DB_PATH' => $cliDb]);
+check('CLI okänd flagga exit 1', $code === 1);
+@unlink($cliConfig);
+@unlink($cliDb);
+
+// Webb-auth oförändrad: cliLocal får aldrig slå igenom utan Bearer på webbvägen.
+[$s] = krd_process([], null, $config, $dbPath, $okTransport, $tuesday);
+check('webbväg utan Bearer fortfarande 401', $s === 401);
+[$s] = krd_process([], null, ['cron_secret' => '', 'gh_token' => 'x'], $dbPath, $okTransport, $tuesday);
+check('webbväg utan cron_secret fortfarande 503', $s === 503);
+
 @unlink($dbPath);
 @unlink($dbPath . '-wal');
 @unlink($dbPath . '-shm');
