@@ -205,7 +205,9 @@
    "lan": "Stockholm",
    "lead_id": "19ebc44d098421ec",
    "sent_at": "2026-12-31T07:32:04",
-   "status": "active",
+   "status": "bounced",
+   "stop_reason": "brevo: studs",
+   "stopped_at": "2026-12-31T14:46:23",
    "target_reason": "personlig kontaktadress angiven för vinnaren i TED 911691-2026; SMB-filter ok (ej koncern, myndighet, börsbolag eller anbudsbyrå); bransch El & belysning; 1 anbud i upphandlingen",
    "ted": "911691-2026",
    "template_version": "v1-2026-11-24"
