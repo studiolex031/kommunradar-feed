@@ -1,0 +1,150 @@
+name: dispatch-simply
+# Fas 2: PHP-dispatch på Simply (parallellt med Vercel tills en morgon bevisats).
+# Publicerar BARA api/dispatch.php (+ config utanför public_html och
+# .htaccess-spärr för fallback-filerna). Rör ALDRIG index.html, konto,
+# checkout eller stripe-webhook.php. Idempotens per dag i dispatch.php gör
+# parallellkörning Vercel+Simply säker.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "api/dispatch.php"
+      - "tests/test_dispatch.php"
+      - ".github/workflows/dispatch-simply.yml"
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: site-index, cancel-in-progress: false}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}  # tomt = testa + säkra, men publicera inte
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testa
+        run: |
+          php -v | head -1
+          if ! php -m | grep -qi '^pdo_sqlite$'; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq php-sqlite3
+          fi
+          php -l api/dispatch.php
+          php tests/test_dispatch.php
+      - name: "Säkring av live före deploy"
+        run: |
+          set -uo pipefail
+          mkdir -p backup
+          manifest=backup/manifest.txt
+          echo "Kommunradar backup före dispatch-deploy" > "$manifest"
+          echo "Tid (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$manifest"
+          echo "GitHub run: $GITHUB_RUN_ID ($GITHUB_SHA)" >> "$manifest"
+          fetch() {
+            code=$(curl -sS -o "backup/$2" -w '%{http_code}' "$1?n=$GITHUB_RUN_ID" || echo "000")
+            echo "$1 -> HTTP $code (backup/$2)" >> "$manifest"
+            if [ "$code" != "200" ]; then
+              rm -f "backup/$2"
+              if [ "$3" = "1" ]; then
+                echo "::error::Säkringen misslyckades: $1 svarade $code – deployen avbryts."
+                exit 1
+              fi
+            fi
+          }
+          fetch "https://kommunradar.online/villkor.html" villkor.html 1
+          fetch "https://kommunradar.online/index.html" index.html 1
+          fetch "https://kommunradar.online/.htaccess" htaccess.txt 0
+          fetch "https://kommunradar.online/konto/?health=1" konto-health.json 1
+          fetch "https://kommunradar.online/api/checkout.php?health=1" checkout-health.json 1
+          fetch "https://kommunradar.online/api/stripe-webhook.php?health=1" webhook-health.json 1
+          (cd backup && sha256sum -- * > sha256sums.txt) || true
+          cat "$manifest"
+      - name: Spara säkringen som artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kommunradar-backup-fore-dispatch
+          path: backup/
+          retention-days: 14
+      - name: Publicera dispatch på Simply
+        if: ${{ env.FTP_SERVER != '' }}
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq lftp
+          umask 077; mkdir -p private
+          trap 'rm -rf private' EXIT
+          root="$(dirname "${FTP_DIR%/}")"; [ "$root" = "." ] && root="" || root="$root/"
+          lftp_open="set ftp:ssl-force true; set ftp:ssl-protect-data true; set net:max-retries 3; \
+            open --env-password -u \"$FTP_USERNAME\" \"$FTP_SERVER\";"
+          # Riktig .htaccess-backup via FTPS (den nås normalt inte via webben).
+          lftp -c "$lftp_open get ${FTP_DIR}.htaccess -o private/live.htaccess" || true
+          [ -s private/live.htaccess ] && echo "live .htaccess hämtad via FTPS ($(wc -c < private/live.htaccess) byte)" \
+            || echo "::warning::live .htaccess kunde inte hämtas via FTPS"
+          # Spärr för fallback-filerna: bevara befintlig api/.htaccess, komplettera bara.
+          lftp -c "$lftp_open get ${FTP_DIR}api/.htaccess -o private/api.htaccess" || true
+          [ -f private/api.htaccess ] || : > private/api.htaccess
+          if ! grep -q 'kommunradar-dispatch' private/api.htaccess; then
+            printf '\n# kommunradar-dispatch: fallback-config och state ska aldrig nås via webben\n<FilesMatch "^\\.dispatch-(config\\.php|state\\.sqlite.*)$">\n  Require all denied\n</FilesMatch>\n' >> private/api.htaccess
+          fi
+          lftp -c "$lftp_open \
+            mkdir -pf ${FTP_DIR}api; \
+            put private/api.htaccess -o ${FTP_DIR}api/.htaccess; \
+            put api/dispatch.php -o ${FTP_DIR}api/dispatch.php"
+          # Config utanför public_html – bara om BÅDA secrets finns.
+          if [ -n "${CRON_SECRET:-}" ] && [ -n "${GH_DISPATCH_TOKEN:-}" ]; then
+            python3 - <<'EOF'
+          import os
+          q = lambda v: "'" + v.replace("\\", "\\\\").replace("'", "\\'") + "'"
+          body = ",\n".join([
+              f"  'cron_secret' => {q(os.environ['CRON_SECRET'])}",
+              f"  'gh_token' => {q(os.environ['GH_DISPATCH_TOKEN'])}",
+          ])
+          open("private/dispatch-config.php", "w").write(f"<?php\nreturn [\n{body},\n];\n")
+          EOF
+            lftp -c "$lftp_open \
+              mkdir -pf ${root}kommunradar-private; \
+              put private/dispatch-config.php -o ${root}kommunradar-private/dispatch-config.php"
+            sleep 3
+            if ! curl -fsS "https://kommunradar.online/api/dispatch.php?health=1" | grep -q '"configured":true'; then
+              echo "Config utanför public_html kunde inte läsas – lägger fallback i api/ bakom spärren."
+              lftp -c "$lftp_open put private/dispatch-config.php -o ${FTP_DIR}api/.dispatch-config.php"
+            fi
+          else
+            echo "::warning::CRON_SECRET och/eller GH_DISPATCH_TOKEN saknas som GitHub-secrets – dispatch.php är deployad UTAN config. Health visar configured:false och anrop ger 503 (aldrig dispatch) tills secrets lagts och workflowet körts om. Vercel-dispatchen fortsätter som förut."
+          fi
+      - name: Kontrollera dispatch (och att konto/checkout/webhook är orörda)
+        if: ${{ env.FTP_SERVER != '' }}
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+        run: |
+          set -euo pipefail
+          sleep 3
+          curl -fsS "https://kommunradar.online/api/dispatch.php?health=1" | tee health.json; echo
+          grep -q '"ok":true' health.json || { echo "::error::dispatch health ok är inte true"; exit 1; }
+          # Oautentiserat anrop får ALDRIG dispatcha: 401 med config, 503 utan.
+          code=$(curl -sS -o /dev/null -w '%{http_code}' "https://kommunradar.online/api/dispatch.php")
+          echo "anrop utan Authorization -> $code"
+          if [ -n "${CRON_SECRET:-}" ] && [ -n "${GH_DISPATCH_TOKEN:-}" ]; then
+            [ "$code" = "401" ] || { echo "::error::förväntade 401 med config, fick $code"; exit 1; }
+            grep -q '"configured":true' health.json || { echo "::error::secrets finns men health configured:false"; exit 1; }
+            # Autentiserad dry_run: listar dagens workflows utan att starta något.
+            curl -fsS -H "Authorization: Bearer $CRON_SECRET" \
+              "https://kommunradar.online/api/dispatch.php?dry_run=1" | tee dryrun.json; echo
+            grep -q '"dry_run":true' dryrun.json || { echo "::error::dry_run svarade fel"; exit 1; }
+          else
+            [ "$code" = "503" ] || { echo "::error::förväntade 503 utan config, fick $code"; exit 1; }
+          fi
+          for u in "api/.dispatch-config.php" "api/.dispatch-state.sqlite" "kommunradar-private/dispatch-config.php"; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "https://kommunradar.online/$u")
+            echo "$u direkt -> $code"
+            [ "$code" != "200" ] || { echo "::error::$u är nåbar via webben"; exit 1; }
+          done
+          curl -fsS "https://kommunradar.online/konto/?health=1" | grep -q '"ok":true' \
+            && echo "konto health: ok" || { echo "::error::konto health bröts"; exit 1; }
+          curl -fsS "https://kommunradar.online/api/checkout.php?health=1" | grep -q '"ok":true' \
+            && echo "checkout health: ok" || { echo "::error::checkout health bröts"; exit 1; }
+          curl -fsS "https://kommunradar.online/api/stripe-webhook.php?health=1" | grep -q '"ok":true' \
+            && echo "webhook health: ok" || { echo "::error::webhook health bröts"; exit 1; }
