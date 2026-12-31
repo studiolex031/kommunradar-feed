@@ -2,9 +2,11 @@
 /*
  * Kommunradar – morgon-dispatch på Simply.com (Fas 2, parallellkörning med Vercel).
  *
- * Ersätter på sikt Vercel Cron → dispatch/api/dispatch.py: en cron (Simply-cron
- * eller vilken cron som helst) anropar den här endpointen med
- * "Authorization: Bearer <cron_secret>", och den startar dagens GitHub-workflows
+ * Ersätter på sikt Vercel Cron → dispatch/api/dispatch.py: Simply-cron kör
+ * filen lokalt via PHP CLI (php .../api/dispatch.php) — lokal CLI-exekvering
+ * är beviset, ingen Bearer behövs och ingen behöver känna cron-secretvärdet.
+ * Alternativt kan vilken cron som helst anropa endpointen via HTTP med
+ * "Authorization: Bearer <cron_secret>". Den startar dagens GitHub-workflows
  * via workflow_dispatch. GitHubs eget schema ligger kvar som reserv med gate-jobb.
  *
  * Idempotens per dag+workflow i SQLite gör parallellkörning Vercel+Simply säker:
@@ -177,19 +179,25 @@ function krd_process(
     array $config,
     ?string $dbPath = null,
     ?callable $transport = null,
-    ?DateTimeImmutable $now = null
+    ?DateTimeImmutable $now = null,
+    bool $cliLocal = false
 ): array {
     $cronSecret = (string) ($config['cron_secret'] ?? '');
     $ghToken = (string) ($config['gh_token'] ?? '');
-    if ($cronSecret === '') {
-        return [503, ['error' => 'dispatch_not_configured']];
-    }
-    $provided = '';
-    if (is_string($authHeader) && preg_match('/^Bearer\s+(.+)$/', trim($authHeader), $m)) {
-        $provided = trim($m[1]);
-    }
-    if ($provided === '' || !hash_equals($cronSecret, $provided)) {
-        return [401, ['error' => 'unauthorized']];
+    // Lokal CLI-exekvering på servern (cron) är beviset i sig och kräver
+    // ingen Bearer. $cliLocal sätts bara av CLI-ingången nedan, aldrig av
+    // webbvägen. gh_token krävs fortfarande för att dispatcha.
+    if (!$cliLocal) {
+        if ($cronSecret === '') {
+            return [503, ['error' => 'dispatch_not_configured']];
+        }
+        $provided = '';
+        if (is_string($authHeader) && preg_match('/^Bearer\s+(.+)$/', trim($authHeader), $m)) {
+            $provided = trim($m[1]);
+        }
+        if ($provided === '' || !hash_equals($cronSecret, $provided)) {
+            return [401, ['error' => 'unauthorized']];
+        }
     }
 
     $now ??= krd_stockholm_now();
@@ -198,6 +206,11 @@ function krd_process(
     $dryRun = !empty($query['dry_run']);
     $force = !empty($query['force']);
 
+    if ($cliLocal && $ghToken === '') {
+        // CLI utan config ska ge fel även vid --dry-run, så ett trasigt
+        // cron-jobb syns i loggen i stället för att se friskt ut.
+        return [503, ['error' => 'github_token_not_configured']];
+    }
     if ($dryRun) {
         return [200, ['datum' => $datum, 'dry_run' => true, 'workflows' => $workflows]];
     }
@@ -265,6 +278,34 @@ function krd_main(): void
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }
 
+/**
+ * CLI-ingång för Simply-cron: php api/dispatch.php [--dry-run] [--force]
+ * Skriver JSON till stdout. Exit 0 vid ok/already/dry-run, 1 vid fel/utan config.
+ *
+ * @param string[] $argv
+ */
+function krd_cli_main(array $argv): int
+{
+    $query = [];
+    foreach (array_slice($argv, 1) as $arg) {
+        if ($arg === '--dry-run') {
+            $query['dry_run'] = '1';
+        } elseif ($arg === '--force') {
+            $query['force'] = '1';
+        } else {
+            echo json_encode(['error' => 'unknown_argument', 'argument' => $arg],
+                JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . PHP_EOL;
+            return 1;
+        }
+    }
+    [$status, $payload] = krd_process($query, null, krd_load_config(), null, null, null, true);
+    echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . PHP_EOL;
+    return $status === 200 ? 0 : 1;
+}
+
+if (PHP_SAPI === 'cli' && realpath($argv[0] ?? '') === __FILE__) {
+    exit(krd_cli_main($argv));
+}
 if (PHP_SAPI !== 'cli' && realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     krd_main();
 }
